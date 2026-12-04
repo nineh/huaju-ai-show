@@ -502,6 +502,591 @@ body.present-mode .sidebar {
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 
+/* Section 2 Visual Showcase Components */
+.goal-nav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.goal-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  transition: all .18s ease;
+}
+.goal-nav-item:hover {
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(143, 14, 34, 0.1);
+}
+.goal-nav-num {
+  width: 34px; height: 34px;
+  border-radius: 9px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-weight: 800;
+  font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.goal-nav-item:nth-child(even) .goal-nav-num {
+  background: linear-gradient(135deg, #C7983E 0%, #9E6F20 100%);
+}
+.goal-nav-txt strong { display: block; font-size: 15px; color: var(--crimson-dark); line-height: 1.25; }
+.goal-nav-txt span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.goal-block { scroll-margin-top: 76px; margin-bottom: 30px; }
+
+/* 2.1 Strategy & 3-Tier Asset Architecture */
+.strategy-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #680513 0%, #8F0E22 100%);
+  color: #FFFFFF;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 22px rgba(104, 5, 19, 0.18);
+}
+.sf-chip {
+  padding: 6px 13px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.28);
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+.sf-op { color: #FFE4B5; font-weight: 800; font-size: 16px; }
+.sf-result {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #D4A955 0%, #AD7E2E 100%);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.asset-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.asset-tier {
+  display: grid;
+  grid-template-columns: 185px 1fr 270px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+.asset-tier.tier-l3 {
+  border-color: var(--gold-border);
+  background: linear-gradient(135deg, #FFFDF8 0%, #FBF5E6 100%);
+}
+.asset-tier.tier-l2 {
+  border-color: var(--crimson-border);
+  background: linear-gradient(135deg, #FFFFFF 0%, #FDF4F5 100%);
+}
+.asset-tier.tier-l1 {
+  border-color: rgba(143, 14, 34, 0.35);
+  background: #FFFFFF;
+}
+.asset-badge-col {
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #FFFFFF;
+}
+.tier-l3 .asset-badge-col { background: linear-gradient(155deg, #C7983E 0%, #96681B 100%); }
+.tier-l2 .asset-badge-col { background: linear-gradient(155deg, #B51831 0%, #8F0E22 100%); }
+.tier-l1 .asset-badge-col { background: linear-gradient(155deg, #680513 0%, #3F030B 100%); }
+.asset-lv { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; opacity: .88; text-transform: uppercase; margin-bottom: 4px; }
+.asset-name { font-family: var(--font-serif); font-size: 22px; font-weight: 700; line-height: 1.2; }
+.asset-role { font-size: 12.5px; opacity: .9; margin-top: 4px; }
+
+.asset-body-col {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+.asset-dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.asset-track {
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.82);
+  border: 1px solid rgba(28, 25, 23, 0.08);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.asset-track-lbl {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--crimson-dark);
+  background: var(--crimson-soft);
+  padding: 1px 8px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+.tier-l3 .asset-track-lbl {
+  color: #7D5512;
+  background: rgba(173, 126, 46, 0.16);
+}
+.asset-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.asset-chip {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--crimson-border);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.asset-how-col {
+  padding: 18px 20px;
+  border-left: 1px dashed rgba(143, 14, 34, 0.2);
+  background: rgba(250, 248, 246, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.asset-how-lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--crimson);
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+.asset-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+}
+.asset-connector::before,
+.asset-connector::after {
+  content: "";
+  width: 60px;
+  height: 1px;
+  background: var(--gold-border);
+}
+
+/* 2.2 Management Bento & Lifecycle Track */
+.mgmt-spotlight {
+  background: linear-gradient(135deg, #FFF9FA 0%, #FFFFFF 100%);
+  border: 1.5px solid var(--crimson-border);
+  border-top: 4px solid var(--crimson);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+.mgmt-sp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.mgmt-sp-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--crimson-dark);
+  margin: 0;
+}
+.flow-track {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.flow-node {
+  position: relative;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--crimson-border);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.flow-node-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.flow-node strong { color: var(--ink); font-size: 13.5px; }
+.flow-node small { display: block; color: var(--muted); font-size: 11.8px; margin-top: 3px; }
+.closed-loop-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: var(--crimson-soft);
+  border: 1px solid var(--crimson-border);
+  font-size: 13px;
+}
+.cl-pill {
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #FFFFFF;
+  border: 1px solid var(--crimson-border);
+  color: var(--crimson-dark);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.mgmt-bento-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.mgmt-bento-bot {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.mgmt-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: border-color .16s, transform .16s;
+}
+.mgmt-card:hover {
+  border-color: var(--crimson-border);
+  transform: translateY(-2px);
+}
+.mgmt-card-hd {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.mgmt-idx {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: var(--crimson-soft);
+  border: 1px solid var(--crimson-border);
+  color: var(--crimson);
+  font-size: 12.5px;
+  font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.mgmt-card h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mgmt-card p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  flex: 1;
+}
+.mgmt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mgmt-tag {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  color: #7D5512;
+}
+
+/* 2.3 Business 1+3 Hub */
+.biz-hub {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 88% 20%, #B51831 0%, #8F0E22 48%, #5D0512 100%);
+  color: #FFFFFF;
+  box-shadow: 0 14px 34px rgba(104, 5, 19, 0.22);
+  margin-bottom: 16px;
+}
+.biz-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: rgba(255, 228, 181, 0.18);
+  border: 1px solid rgba(255, 228, 181, 0.45);
+  color: #FFE4B5;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.biz-hub h4 {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.2vw, 30px);
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+.biz-hub p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 245, 246, 0.92);
+}
+.biz-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.biz-cap {
+  padding: 12px 14px;
+  border-radius: 11px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  backdrop-filter: blur(6px);
+}
+.biz-cap strong { display: block; font-size: 14.5px; color: #FFE4B5; margin-bottom: 2px; }
+.biz-cap span { font-size: 12.5px; color: rgba(255,255,255,0.85); }
+
+.biz-pillar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+.biz-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.biz-pillar-num {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--crimson-border);
+  line-height: 1;
+}
+.biz-pillar h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: var(--crimson-dark);
+}
+.biz-pillar p {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  flex: 1;
+}
+
+/* 2.4 Risk Radar Grid & Security Shield Banner */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.risk-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform .16s, border-color .16s;
+}
+.risk-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--crimson-border);
+}
+.risk-card-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  background: #FAF6F3;
+  border-bottom: 1px solid var(--border);
+}
+.risk-card-hd strong {
+  font-size: 16.5px;
+  color: var(--crimson-dark);
+}
+.risk-card-hd span {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.6px;
+}
+.risk-sources {
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.rk-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+.rk-chip {
+  flex-shrink: 0;
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.rk-chip.in { background: var(--crimson-soft); color: var(--crimson); border: 1px solid var(--crimson-border); }
+.rk-chip.out { background: var(--gold-soft); color: #875D16; border: 1px solid var(--gold-border); }
+.risk-action {
+  padding: 11px 16px;
+  background: linear-gradient(90deg, #FDF2F4 0%, #FFF9FA 100%);
+  border-top: 1px solid var(--crimson-border);
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--crimson-dark);
+  font-weight: 600;
+}
+.rk-act-lbl {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: var(--crimson);
+  color: #FFFFFF;
+  margin-right: 6px;
+  vertical-align: 1px;
+}
+
+.shield-banner {
+  border-radius: 16px;
+  padding: 22px 24px;
+  background: linear-gradient(135deg, #2B070E 0%, #560715 55%, #370911 100%);
+  color: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(43, 7, 14, 0.24);
+}
+.shield-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 228, 181, 0.2);
+}
+.shield-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  color: #FFE4B5;
+  letter-spacing: 0.5px;
+}
+.shield-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.shield-card {
+  padding: 15px 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255, 228, 181, 0.22);
+}
+.shield-card-num {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #FFE4B5;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+.shield-card strong {
+  display: block;
+  font-size: 15.5px;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+}
+.shield-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 245, 246, 0.84);
+}
+
 /* Timeline */
 .tl-item {
   position: relative;
@@ -963,9 +1548,13 @@ tr.row-hl-green td { background: var(--green-soft) !important; font-weight: 700;
   .sidebar { width: 272px; transform: translateX(-100%); }
   .sidebar.mob-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
   .mobile-menu-btn { display: inline-flex; }
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-3, .calc-controls { grid-template-columns: 1fr; }
-  .grid-2, .att-grid { grid-template-columns: 1fr; }
+  .kpi-grid, .goal-nav, .shield-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-3, .calc-controls, .mgmt-bento-top, .risk-grid { grid-template-columns: 1fr; }
+  .grid-2, .att-grid, .mgmt-bento-bot, .biz-hub, .asset-dual { grid-template-columns: 1fr; }
+  .asset-tier { grid-template-columns: 1fr; }
+  .asset-how-col { border-left: none; border-top: 1px dashed rgba(143, 14, 34, 0.2); }
+  .flow-track { grid-template-columns: repeat(2, 1fr); }
+  .sf-result { margin-left: 0; }
   .hero { padding: 30px 24px; }
   .container { padding: 20px 16px 60px; }
   .bar-row { grid-template-columns: 130px 1fr 110px; }
@@ -1161,46 +1750,274 @@ tr.row-hl-green td { background: var(--green-soft) !important; font-weight: 700;
         </div>
       </div>
 
-      <div class="card card-crimson">
-        <h3 style="margin:0 0 10px;font-size:20px;color:var(--crimson-dark);">（一）战略目标：直达“四层次”高阶智慧律所 ＋ 夯实三级数据资产护城河</h3>
-        <p style="margin:0 0 16px;">跳过零散叠工具与重资产自建弯路，通过引入成熟底座＋AI智能体＋所内技能市场，直接实现AI与OA及全业务流程无感贯通；围绕“律所管理＋律师业务”双主线沉淀三级集体资产，彻底消除人员流动造成的资产流失：</p>
-        <div class="tbl-wrap" id="wrap_assets"></div>
+      <!-- 4-Pillar Quick Jump Bar -->
+      <div class="goal-nav">
+        <a class="goal-nav-item" href="#g-strategy">
+          <span class="goal-nav-num">01</span>
+          <div class="goal-nav-txt"><strong>战略与三级资产</strong><span>数据 · 知识 · 经验技能</span></div>
+        </a>
+        <a class="goal-nav-item" href="#g-mgmt">
+          <span class="goal-nav-num">02</span>
+          <div class="goal-nav-txt"><strong>管理六大闭环</strong><span>全链路穿透 ＋ 34未上线流程</span></div>
+        </a>
+        <a class="goal-nav-item" href="#g-biz">
+          <span class="goal-nav-num">03</span>
+          <div class="goal-nav-txt"><strong>业务专业化统领</strong><span>1核心 ＋ 3引擎 · 88项场景</span></div>
+        </a>
+        <a class="goal-nav-item" href="#g-risk">
+          <span class="goal-nav-num">04</span>
+          <div class="goal-nav-txt"><strong>事前风控与底线</strong><span>6大雷达预警 ＋ 4大合规盾牌</span></div>
+        </a>
       </div>
 
-      <h3 class="sub-title">（二）管理目标（律所角度）：六大管理领域刚性闭环 <button class="att-pill" onclick="openAttachment(2)">业务与风险管理详单 → 附件2</button></h3>
-      <div class="tbl-wrap" id="wrap_mgmt_goal"></div>
+      <!-- 2.1 STRATEGIC GOAL & 3-TIER ASSETS -->
+      <div class="goal-block" id="g-strategy">
+        <h3 class="sub-title" style="margin-top:6px;">（一）战略目标：直达“四层次”高阶智慧律所 ＋ 夯实三级数据资产护城河</h3>
+        <div class="strategy-formula">
+          <span class="sf-chip">一体化智能底座</span>
+          <span class="sf-op">＋</span>
+          <span class="sf-chip">头部大厂AI智能体</span>
+          <span class="sf-op">＋</span>
+          <span class="sf-chip">所内技能市场</span>
+          <span class="sf-result">跳过零散叠工具 → 直达全业务无感贯通 · 消除人员流动资产流失</span>
+        </div>
 
-      <h3 class="sub-title">（三）业务目标（律师角度）：以“业务专业化”为核心统领的四大目标</h3>
-      <div class="grid-4" style="margin-bottom:20px;">
-        <div class="card card-crimson" style="border-width:2px;">
-          <span class="pill-tag tag-crimson">核心统领</span>
-          <h4 style="margin:4px 0 8px;font-size:19px;color:var(--crimson-dark);">1. 业务专业化</h4>
-          <p style="margin:0;font-size:14.5px;color:var(--ink-2);">AI承担阅卷摘要、时间线、类案推演与法条溯源，解放律师聚焦高阶法律研判与策略突破，拉齐专业交付水准。</p>
-        </div>
-        <div class="card">
-          <span class="pill-tag tag-gold">效率引擎</span>
-          <h4 style="margin:4px 0 8px;font-size:19px;">2. 业务智能化</h4>
-          <p style="margin:0;font-size:14.5px;color:var(--ink-2);">每位律师配备嵌入式“华小炬”数字助手，接案、利冲、签约、立案、用章、期限、归档全链路自动流转。</p>
-        </div>
-        <div class="card">
-          <span class="pill-tag tag-gold">规模作战</span>
-          <h4 style="margin:4px 0 8px;font-size:19px;">3. 业务协同化</h4>
-          <p style="margin:0;font-size:14.5px;color:var(--ink-2);">依托统一底座实现跨专业、跨团队及总分所律师在线文书共创、大型标书协同与任务精准分工。</p>
-        </div>
-        <div class="card">
-          <span class="pill-tag tag-gold">经验固化</span>
-          <h4 style="margin:4px 0 8px;font-size:19px;">4. 业务产品化</h4>
-          <p style="margin:0;font-size:14.5px;color:var(--ink-2);">将资深律师办案路径、审查清单与谈判要点固化为标准模板、条款库与所内Skill，实现专业能力高效复用。</p>
+        <div class="asset-stack">
+          <!-- L3 -->
+          <div class="asset-tier tier-l3">
+            <div class="asset-badge-col">
+              <div class="asset-lv">LEVEL 03 · 技能层</div>
+              <div class="asset-name">经验库</div>
+              <div class="asset-role">专业能力固化与高频复用</div>
+            </div>
+            <div class="asset-body-col">
+              <div class="asset-dual">
+                <div class="asset-track">
+                  <span class="asset-track-lbl">管理经验</span><br/>
+                  制度执行要点、风控排查规则、招投标策略、团队协作规范等。
+                </div>
+                <div class="asset-track">
+                  <span class="asset-track-lbl">业务经验</span><br/>
+                  诉讼与非诉办案策略、谈判要点、尽调清单、案件复盘、律师专长与业绩等。
+                </div>
+              </div>
+            </div>
+            <div class="asset-how-col">
+              <div class="asset-how-lbl">✦ 形成与沉淀方式</div>
+              依托AI结合律所业务上下文辅助提炼，并经专业审核固化为可复用、可持续迭代的<strong>所内技能（Skill）</strong>。
+            </div>
+          </div>
+
+          <div class="asset-connector">▲ AI 结合上下文提炼 ＋ 专业审核固化为所内 Skill</div>
+
+          <!-- L2 -->
+          <div class="asset-tier tier-l2">
+            <div class="asset-badge-col">
+              <div class="asset-lv">LEVEL 02 · 加工层</div>
+              <div class="asset-name">知识库</div>
+              <div class="asset-role">结构化治理与条款级检索</div>
+            </div>
+            <div class="asset-body-col">
+              <div class="asset-chip-row">
+                <span class="asset-chip">法律法规库</span>
+                <span class="asset-chip">司法解释与类案库</span>
+                <span class="asset-chip">律所制度库</span>
+                <span class="asset-chip">标准合同与文书模板库</span>
+                <span class="asset-chip">审查清单与标准条款</span>
+                <span class="asset-chip">专业研究成果</span>
+              </div>
+            </div>
+            <div class="asset-how-col">
+              <div class="asset-how-lbl">✦ 形成与沉淀方式</div>
+              经统一归集、结构化加工与分级入库，支持按<strong>条款切分、标注与精准检索调用</strong>。
+            </div>
+          </div>
+
+          <div class="asset-connector">▲ 全所统一归集、结构化加工与分级入库</div>
+
+          <!-- L1 -->
+          <div class="asset-tier tier-l1">
+            <div class="asset-badge-col">
+              <div class="asset-lv">LEVEL 01 · 基础层</div>
+              <div class="asset-name">数据库</div>
+              <div class="asset-role">双主线客观沉淀与源头可溯</div>
+            </div>
+            <div class="asset-body-col">
+              <div class="asset-dual">
+                <div class="asset-track">
+                  <span class="asset-track-lbl">管理数据</span><br/>
+                  组织架构、人事、财务、审批、用章、考勤、绩效、分所运营、招投标及行政事务等。
+                </div>
+                <div class="asset-track">
+                  <span class="asset-track-lbl">业务数据</span><br/>
+                  客户档案、案件信息、对方当事人、利冲记录、委托合同、收费回款、工时及交付记录等。
+                </div>
+              </div>
+            </div>
+            <div class="asset-how-col">
+              <div class="asset-how-lbl">✦ 形成与沉淀方式</div>
+              依托一体化办公平台，随管理与业务流程运行<strong>自动、客观沉淀</strong>，确保口径统一、真实可溯。
+            </div>
+          </div>
         </div>
       </div>
 
-      <h3 class="sub-title">（四）风险控制与数据安全合规目标 <button class="att-pill" onclick="openAttachment(2)">OA整改与34未上线流程 → 附件2</button> <button class="att-pill" onclick="openAttachment(4)">合规细则 → 附件4</button></h3>
-      <div class="tbl-wrap" id="wrap_risk_goal"></div>
-      <div class="grid-4">
-        <div class="card" style="padding:16px 18px;"><strong style="color:var(--crimson-dark);">执业权责底线</strong><div style="font-size:14px;color:var(--ink-2);margin-top:4px;">律师及团队长兜底专业判断与文书复核，AI仅作辅助依据与初稿。</div></div>
-        <div class="card" style="padding:16px 18px;"><strong style="color:var(--crimson-dark);">数据边界隔离</strong><div style="font-size:14px;color:var(--ink-2);margin-top:4px;">核心案卷不出租户边界、绝不用于模型训练，个人沙箱闲聊不入公库。</div></div>
-        <div class="card" style="padding:16px 18px;"><strong style="color:var(--crimson-dark);">资产完全自主</strong><div style="font-size:14px;color:var(--ink-2);margin-top:4px;">全部业务数据与知识库归华炬所有，合同锁定完整导出与平滑退出机制。</div></div>
-        <div class="card" style="padding:16px 18px;"><strong style="color:var(--crimson-dark);">依法集约安全</strong><div style="font-size:14px;color:var(--ink-2);margin-top:4px;">严守《律师法》《数据安全法》《个保法》，依托大厂云端认证免重复等保。</div></div>
+      <!-- 2.2 MANAGEMENT GOALS -->
+      <div class="goal-block" id="g-mgmt">
+        <h3 class="sub-title">（二）管理目标（律所角度）：六大管理领域刚性闭环 <button class="att-pill" onclick="openAttachment(2)">业务与风险管理详单 → 附件2</button></h3>
+
+        <!-- Spotlight Card: 业务与风险管理 -->
+        <div class="mgmt-spotlight">
+          <div class="mgmt-sp-head">
+            <h4 class="mgmt-sp-title">
+              <span class="mgmt-idx" style="background:var(--crimson);color:#FFFFFF;border-color:var(--crimson);">01</span>
+              业务与风险管理 · 十大节点全流程穿透管控
+            </h4>
+            <span class="pill-tag tag-crimson" style="margin:0;">核心主线 · 制度刚性落地</span>
+          </div>
+
+          <div class="flow-track">
+            <div class="flow-node"><span class="flow-node-num">1</span><strong>咨询接待</strong><small>首接登记与线索入库</small></div>
+            <div class="flow-node"><span class="flow-node-num">2</span><strong>利冲穿透</strong><small>含顾问关联目录与变更二次动态检测</small></div>
+            <div class="flow-node"><span class="flow-node-num">3</span><strong>委托签约</strong><small>标准合同模板与审批留痕</small></div>
+            <div class="flow-node"><span class="flow-node-num">4</span><strong>立案审批</strong><small>AI前置初筛与分级流转</small></div>
+            <div class="flow-node"><span class="flow-node-num">5</span><strong>内核质控</strong><small>随机抽取3名业务负责人审核归档</small></div>
+            <div class="flow-node"><span class="flow-node-num">6</span><strong>督导防撞庭</strong><small>办案督导与开庭排期自动防冲突</small></div>
+            <div class="flow-node"><span class="flow-node-num">7</span><strong>用章会签</strong><small>用章与外部合同多级会签控制</small></div>
+            <div class="flow-node"><span class="flow-node-num">8</span><strong>期限预警</strong><small>关键诉讼/非诉节点自动提醒</small></div>
+            <div class="flow-node"><span class="flow-node-num">9</span><strong>根因分析</strong><small>撤案与无法回款原因自动归因</small></div>
+            <div class="flow-node"><span class="flow-node-num">10</span><strong>结案归档</strong><small>电子卷宗归集与考核联动</small></div>
+          </div>
+
+          <div class="closed-loop-bar">
+            <strong style="color:var(--crimson-dark);margin-right:4px;">✦ 同步补齐五大刚性闭环 ＋ OA整改与34项未上线流程：</strong>
+            <span class="cl-pill">客户投诉转监委会闭环</span>
+            <span class="cl-pill">投标与入库防冲突到期提醒</span>
+            <span class="cl-pill">发票四要素自动合规校验</span>
+            <span class="cl-pill">退费及委托付款管控</span>
+            <span class="cl-pill">律师离职案件交接闭环</span>
+          </div>
+        </div>
+
+        <!-- Other 5 Management Domains -->
+        <div class="mgmt-bento-top">
+          <div class="mgmt-card">
+            <div class="mgmt-card-hd"><span class="mgmt-idx">02</span><h4>制度管理与实施流程控制</h4></div>
+            <p>将利冲审查、立案审批、用章出具、归档考核等核心制度嵌入平台流程，实现AI前置初筛、高/中/低风险分级预警与全程留痕，保障制度执行到位、责任边界清晰。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">AI前置初筛</span><span class="mgmt-tag">三级风险预警</span><span class="mgmt-tag">全程留痕</span></div>
+          </div>
+          <div class="mgmt-card">
+            <div class="mgmt-card-hd"><span class="mgmt-idx">03</span><h4>行政与人力管理</h4></div>
+            <p>打通会议通知（支持已读回执与强制触达）、会议纪要自动生成、任务督办、人事档案、用章登记及日常行政审批，逐步替代个人微信办公群，提升行政响应效率。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">已读回执/强制触达</span><span class="mgmt-tag">智能纪要督办</span><span class="mgmt-tag">替代微信办公群</span></div>
+          </div>
+          <div class="mgmt-card">
+            <div class="mgmt-card-hd"><span class="mgmt-idx">04</span><h4>财务与分配管理</h4></div>
+            <p>实现委托合同、开票、回款与案件审批的数据联动，消除人工核对误差与统计口径不一问题；客观记录案源、工时与交付贡献，支撑合伙人会议分配机制精准落地。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">业财数据联动</span><span class="mgmt-tag">统计口径统一</span><span class="mgmt-tag">分配精准落地</span></div>
+          </div>
+        </div>
+
+        <div class="mgmt-bento-bot">
+          <div class="mgmt-card">
+            <div class="mgmt-card-hd"><span class="mgmt-idx">05</span><h4>战略与总分所协同</h4></div>
+            <p>构建涵盖经营、风险、人员、审批的实时数据看板，支持管理层通过自然语言交互与经营日报随时掌握总所及各分所运营态势，全面提升战略决策科学性。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">实时经营看板</span><span class="mgmt-tag">自然语言问数</span><span class="mgmt-tag">总分所一体化穿透</span></div>
+          </div>
+          <div class="mgmt-card">
+            <div class="mgmt-card-hd"><span class="mgmt-idx">06</span><h4>团队化管理</h4></div>
+            <p>全面适配团队化审批流、团队长审核权限与办案过程数据沉淀，打通跨专业、跨层级协作链路，显著增强律所规模化作战能力。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">团队化审批流</span><span class="mgmt-tag">团队长权限分级</span><span class="mgmt-tag">规模化作战</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 BUSINESS GOALS: 1 CORE + 3 PILLARS -->
+      <div class="goal-block" id="g-biz">
+        <h3 class="sub-title">（三）业务目标（律师角度）：以“业务专业化”为核心统领的四大目标</h3>
+
+        <div class="biz-hub">
+          <div>
+            <div class="biz-hub-badge">★ 01 · 核心统领目标</div>
+            <h4>业务专业化</h4>
+            <p>让 AI 承担海量阅卷摘要、事实时间线梳理、类案胜败推演与法条精准溯源，把律师从机械事务中彻底解放，聚焦高阶法律研判与策略突破，拉齐全所专业交付水准。</p>
+            <div style="margin-top:16px;">
+              <button class="hero-btn-sec" style="padding:9px 18px;font-size:14px;" onclick="openAttachment(1)">展开 88 项管理＋办案＋12专业赛道场景（附件1）→</button>
+            </div>
+          </div>
+          <div class="biz-cap-grid">
+            <div class="biz-cap"><strong>智能阅卷摘要</strong><span>长卷宗秒级提炼争议焦点</span></div>
+            <div class="biz-cap"><strong>事实时间线</strong><span>多份证据交叉自动排序校验</span></div>
+            <div class="biz-cap"><strong>类案策略推演</strong><span>裁判倾向与抗辩路径辅助</span></div>
+            <div class="biz-cap"><strong>法条精准溯源</strong><span>有效法规核验防过时引用</span></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="biz-pillar">
+            <div class="biz-pillar-top">
+              <span class="pill-tag tag-gold" style="margin:0;">效率引擎</span>
+              <span class="biz-pillar-num">02</span>
+            </div>
+            <h4>业务智能化</h4>
+            <p>每位律师配备嵌入式“华小炬”数字助手，接案、利冲、签约、立案、用章、期限、归档全链路自动流转，办案提效降错。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">嵌入式“华小炬”助手</span><span class="mgmt-tag">办案全链路自动流转</span></div>
+          </div>
+          <div class="biz-pillar">
+            <div class="biz-pillar-top">
+              <span class="pill-tag tag-gold" style="margin:0;">规模作战</span>
+              <span class="biz-pillar-num">03</span>
+            </div>
+            <h4>业务协同化</h4>
+            <p>依托统一底座实现跨专业、跨团队及总分所律师在线文书共创、大型标书协同与任务精准分工，打破信息孤岛。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">在线文书共创</span><span class="mgmt-tag">大型标书跨所协同</span></div>
+          </div>
+          <div class="biz-pillar">
+            <div class="biz-pillar-top">
+              <span class="pill-tag tag-gold" style="margin:0;">经验固化</span>
+              <span class="biz-pillar-num">04</span>
+            </div>
+            <h4>业务产品化</h4>
+            <p>将资深律师办案路径、审查清单与谈判要点固化为标准模板、条款库与所内Skill，实现专业能力高效复制与产品化交付。</p>
+            <div class="mgmt-tags"><span class="mgmt-tag">标准模板与条款库</span><span class="mgmt-tag">所内Skill产品化复用</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4 RISK CONTROL & SECURITY SHIELD -->
+      <div class="goal-block" id="g-risk" style="margin-bottom:0;">
+        <h3 class="sub-title">（四）风险控制与数据安全合规目标 <button class="att-pill" onclick="openAttachment(2)">OA整改与34未上线流程 → 附件2</button> <button class="att-pill" onclick="openAttachment(4)">合规细则 → 附件4</button></h3>
+
+        <div class="risk-grid" id="wrap_risk_goal"></div>
+
+        <div class="shield-banner">
+          <div class="shield-head">
+            <div class="shield-title">🛡️ 执业权责与数据安全四大刚性底线</div>
+            <button class="hero-btn-sec" style="padding:7px 14px;font-size:13px;" onclick="openAttachment(4)">查看8条安全合规详细要求（附件4）→</button>
+          </div>
+          <div class="shield-grid">
+            <div class="shield-card">
+              <div class="shield-card-num">BOTTOM LINE 01</div>
+              <strong>执业权责底线</strong>
+              <p>律师及团队长兜底专业判断与文书复核，AI仅作辅助依据与初稿，权责边界清晰。</p>
+            </div>
+            <div class="shield-card">
+              <div class="shield-card-num">BOTTOM LINE 02</div>
+              <strong>数据边界隔离</strong>
+              <p>核心案卷不出租户边界、绝不用于公共模型训练，个人沙箱闲聊严格不入公库。</p>
+            </div>
+            <div class="shield-card">
+              <div class="shield-card-num">BOTTOM LINE 03</div>
+              <strong>资产完全自主</strong>
+              <p>全部业务数据与知识库归华炬所有，合同锁定完整导出格式与平滑退出机制。</p>
+            </div>
+            <div class="shield-card">
+              <div class="shield-card-num">BOTTOM LINE 04</div>
+              <strong>依法集约安全</strong>
+              <p>严守《律师法》《数据安全法》《个保法》，依托大厂云端高等级认证免重复等保。</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1573,10 +2390,24 @@ function renderStageTable(rows) {
   return html;
 }
 
-// Populate Main Page Tables
-document.getElementById('wrap_assets').innerHTML = renderSimpleTable(D.t_assets, {boldFirst: true});
-document.getElementById('wrap_mgmt_goal').innerHTML = renderSimpleTable(D.t_mgmt_goal, {boldFirst: true});
-document.getElementById('wrap_risk_goal').innerHTML = renderSimpleTable(D.t_risk_goal, {boldFirst: true});
+function renderRiskCards(rows) {
+  return rows.slice(1).map((r, i) => `
+    <div class="risk-card">
+      <div class="risk-card-hd">
+        <strong>${esc(r[0])}</strong>
+        <span>RISK 0${i + 1}</span>
+      </div>
+      <div class="risk-sources">
+        <div class="rk-row"><span class="rk-chip in">内</span><div><strong>内部依据：</strong>${esc(r[1])}</div></div>
+        <div class="rk-row"><span class="rk-chip out">外</span><div><strong>外部依据：</strong>${esc(r[2])}</div></div>
+      </div>
+      <div class="risk-action"><span class="rk-act-lbl">事前拦截</span>${esc(r[3])}</div>
+    </div>
+  `).join('');
+}
+
+// Populate Main Page Sections & Tables
+document.getElementById('wrap_risk_goal').innerHTML = renderRiskCards(D.t_risk_goal);
 document.getElementById('wrap_fee_bd').innerHTML = renderStageTable(D.t_fee_bd);
 document.getElementById('wrap_fee_ali').innerHTML = renderStageTable(D.t_fee_ali);
 document.getElementById('wrap_fee_tx').innerHTML = renderStageTable(D.t_fee_tx);
