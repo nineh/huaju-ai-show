@@ -2713,16 +2713,15 @@ function openDemoModal(vendor) {
   const title = document.getElementById('demoModalTitle');
   const body = document.getElementById('demoModalBody');
   if (vendor === 'bd') {
-    title.textContent = '字节跳动（飞书＋豆包）演示视频与配套方案';
+    title.textContent = '字节跳动（飞书 × 豆包工作）华炬律所一体化解决方案演示视频';
     body.innerHTML = `
-      <p style="margin-top:0;font-size:15px;color:var(--ink-2);">将视频文件 <code>华炬律所AI智能化解决方案演示.MP4</code> 放置于本网页同级目录（或点击下方直接打开本机演示路径）即可直接播放：</p>
-      <video controls style="width:100%;max-height:400px;border-radius:12px;background:#111;" src="./华炬律所AI智能化解决方案演示.MP4">
+      <p style="margin-top:0;font-size:14.5px;color:var(--ink-2);">涵盖<strong>产品全景 · 三大办案场景 · 一体化管理平台 · 落地边界</strong>（全长 12 分 52 秒，已做流式秒播优化，支持进度条拖拽与全屏播放）：</p>
+      <video controls playsinline preload="metadata" poster="./demos/feishu-doubao-poster.jpg" style="width:100%;max-height:430px;border-radius:12px;background:#0F172A;box-shadow:0 8px 24px rgba(0,0,0,0.18);" src="./demos/feishu-doubao-demo.mp4">
         您的浏览器暂不支持直接播放该视频，请通过下方链接打开。
       </video>
       <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;">
-        <a class="btn btn-primary" href="./华炬律所AI智能化解决方案演示.MP4" target="_blank">▶ 同目录打开演示 MP4</a>
-        <a class="btn btn-outline" href="file:///Users/hanyu/Downloads/%E5%8D%8E%E7%82%AC%E5%BE%8B%E6%89%80AI%E6%99%BA%E8%83%BD%E5%8C%96%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E6%BC%94%E7%A4%BA.MP4" target="_blank">📂 本机 Downloads 路径直开</a>
-        <button class="btn btn-ghost" onclick="closeDemoModal();openAttachment(5,'p_bd')">查看豆包飞书产品清单</button>
+        <a class="btn btn-primary" href="./demos/feishu-doubao-demo.mp4" target="_blank">▶ 新窗口全屏播放 / 下载高清 MP4</a>
+        <button class="btn btn-outline" onclick="closeDemoModal();openAttachment(5,'p_bd')">📋 查看豆包飞书 16 项产品清单</button>
       </div>`;
   } else if (vendor === 'ali') {
     title.textContent = '阿里（钉钉＋千问办公）汇报方案与交互 Demo';
