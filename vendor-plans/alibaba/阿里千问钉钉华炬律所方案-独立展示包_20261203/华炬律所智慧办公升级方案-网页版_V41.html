@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>华炬律所智慧办公升级项目方案 · 网页版 V12</title>
+<style>
+  :root{
+    --blue:#0052D9; --blue-dark:#00349E; --blue-mid:#2B6CE5; --blue-light:#E8F0FE;
+    --blue-pale:#F4F8FF; --ink:#1F2D3D; --ink-2:#4E5D78; --ink-3:#8592A8;
+    --line:#DCE5F2; --white:#FFFFFF; --purple:#7C4DFF; --purple-light:#F3F0FF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    background:var(--blue-pale); color:var(--ink);
+    display:flex; flex-direction:column; height:100vh; overflow:hidden;
+  }
+  header{
+    flex:none; height:64px; background:linear-gradient(90deg,var(--blue-dark),var(--blue));
+    display:flex; align-items:center; padding:0 32px; color:#fff;
+    box-shadow:0 2px 12px rgba(0,52,158,.25); z-index:10;
+  }
+  .logo{width:38px;height:38px;border-radius:9px;margin-right:14px; flex:none;}
+  header h1{font-size:19px;font-weight:600;letter-spacing:.5px;}
+  header .sub{font-size:12px;opacity:.75;margin-left:14px;padding-left:14px;border-left:1px solid rgba(255,255,255,.35);}
+  .header-right{margin-left:auto;font-size:12px;opacity:.85;text-align:right;line-height:1.5;}
+  nav{
+    flex:none; background:#fff; border-bottom:1px solid var(--line);
+    display:flex; padding:0 28px; gap:2px; height:52px; align-items:flex-end;
+    z-index:9; overflow-x:auto;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    border:none; background:transparent; cursor:pointer;
+    padding:12px 20px 13px; font-size:15px; color:var(--ink-2); font-weight:500;
+    border-bottom:3px solid transparent; white-space:nowrap; transition:all .2s;
+    font-family:inherit;
+  }
+  .tab-btn:hover{color:var(--blue); background:var(--blue-pale);}
+  .tab-btn.active{color:var(--blue); border-bottom-color:var(--blue); font-weight:600;}
+  .tab-btn .num{display:inline-block; font-size:11px; color:var(--ink-3); margin-right:5px;}
+  .tab-btn.active .num{color:var(--blue);}
+  main{flex:1; overflow-y:auto; padding:28px 40px 60px;}
+  .sheet{display:none; max-width:1240px; margin:0 auto; animation:fade .35s ease;}
+  .sheet.active{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .sheet-title{display:flex; align-items:baseline; gap:14px; margin-bottom:6px;}
+  .sheet-title h2{font-size:26px; color:var(--blue-dark); font-weight:700;}
+  .sheet-title .en{font-size:13px; color:var(--ink-3); letter-spacing:1.5px; text-transform:uppercase;}
+  .sheet-desc{font-size:14px; color:var(--ink-2); margin-bottom:22px; line-height:1.7;}
+  .sheet-desc b{color:var(--blue);}
+  .grid{display:grid; gap:16px;}
+  .g2{grid-template-columns:1fr 1fr;} .g3{grid-template-columns:repeat(3,1fr);}
+  .g4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:20px 22px;
+    box-shadow:0 1px 4px rgba(31,45,61,.04); transition:box-shadow .2s, transform .2s;
+  }
+  .card:hover{box-shadow:0 6px 20px rgba(0,82,217,.10); transform:translateY(-2px);}
+  .card h3{font-size:16px; color:var(--blue-dark); margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .card h3 .ic{
+    width:30px;height:30px;border-radius:8px;background:var(--blue-light);color:var(--blue);
+    display:inline-flex;align-items:center;justify-content:center;font-size:15px;flex:none;
+  }
+  .card p{font-size:13.5px; color:var(--ink-2); line-height:1.75;}
+  .card p + p{margin-top:8px;}
+  .card ul{list-style:none; margin-top:6px;}
+  .card ul li{font-size:13.5px; color:var(--ink-2); line-height:1.9; padding-left:16px; position:relative;}
+  .card ul li::before{content:""; position:absolute; left:0; top:11px; width:6px;height:6px;border-radius:50%;background:var(--blue);}
+  .card ol{margin:6px 0 0 18px;}
+  .card ol li{font-size:13.5px; color:var(--ink-2); line-height:1.9;}
+  .tag{display:inline-block; font-size:11.5px; padding:2px 10px; border-radius:20px; background:var(--blue-light); color:var(--blue); font-weight:500; margin:2px 4px 2px 0;}
+  .sec{margin:30px 0 14px; display:flex; align-items:center; gap:10px;}
+  .sec::before{content:""; width:5px; height:20px; border-radius:3px; background:var(--blue);}
+  .sec h4{font-size:18px; color:var(--ink); font-weight:600;}
+  .sec span{font-size:12.5px; color:var(--ink-3);}
+  table{width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; font-size:13.5px;}
+  th{background:var(--blue); color:#fff; padding:11px 14px; text-align:left; font-weight:600; font-size:13.5px;}
+  td{padding:11px 14px; border-bottom:1px solid var(--line); color:var(--ink-2); line-height:1.65; vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:var(--blue-pale);}
+  td b{color:var(--ink);}
+  .flow{display:flex; align-items:stretch; gap:0; margin:8px 0;}
+  .flow .step{flex:1; background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 12px; text-align:center;}
+  .flow .step .t{font-size:13.5px; font-weight:600; color:var(--blue-dark);}
+  .flow .step .d{font-size:11.5px; color:var(--ink-3); margin-top:5px; line-height:1.5;}
+  .flow .arrow{width:34px; display:flex; align-items:center; justify-content:center; color:var(--blue); font-size:18px; flex:none;}
+  .alert{
+    background:#FFF8E8; border:1px solid #F2E3B6; border-left:4px solid #C9A227;
+    border-radius:10px; padding:16px 20px; font-size:13.5px; color:#6B5B1E; line-height:1.8; margin-top:16px;
+  }
+  .alert b{color:#8A6D10;}
+  .note{font-size:12px; color:var(--ink-3); margin-top:10px; line-height:1.6;}
+  .fig{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px;
+    text-align:center; margin-bottom:8px;
+  }
+  .fig img{max-width:920px; width:100%; border-radius:8px;}
+  .figcap{font-size:12.5px; color:var(--ink-3); text-align:center; margin:6px 0 22px;}
+  .hero{
+    background:linear-gradient(135deg,var(--blue-dark),var(--blue-mid)); color:#fff;
+    border-radius:14px; padding:26px 30px; margin-bottom:22px;
+    box-shadow:0 6px 22px rgba(0,52,158,.22);
+  }
+  .hero h3{font-size:19px; font-weight:700; margin-bottom:10px;}
+  .hero p{font-size:14px; line-height:1.85; opacity:.95;}
+  .hero b{color:#FFE9A8;}
+  .core-card{border:2px solid var(--purple); background:linear-gradient(150deg,#fff,var(--purple-light));}
+  .core-card h3{color:#5B21B6;}
+  .core-card h3 .ic{background:var(--purple-light); color:var(--purple);}
+  .core-card ul li::before{background:var(--purple);}
+  .stat{background:linear-gradient(150deg,#fff, var(--blue-pale)); border:1px solid var(--line); border-radius:12px; padding:22px 20px; text-align:center;}
+  .stat .v{font-size:30px; font-weight:800; color:var(--blue); letter-spacing:-1px; line-height:1.1;}
+  .stat .k{font-size:13px; color:var(--ink-2); margin-top:8px; line-height:1.5;}
+  .pg-ind{margin-left:auto; font-size:12px; color:var(--ink-3); align-self:center; padding-right:28px;}
+  /* 痛点左述右解 */
+  .pain-wrap{display:grid; grid-template-columns:1.7fr 1fr; gap:16px; align-items:stretch;}
+  .pain-list{display:flex; flex-direction:column; gap:10px;}
+  .pain-row{display:flex; gap:12px; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px;}
+  .pain-row .no{flex:none; width:26px; height:26px; border-radius:50%; background:var(--blue-light); color:var(--blue); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:2px;}
+  .pain-row .pt{font-size:14px; font-weight:600; color:var(--ink); margin-bottom:2px;}
+  .pain-row .pd{font-size:12.5px; color:var(--ink-2); line-height:1.6;}
+  .solve-card{display:flex; flex-direction:column; justify-content:center; text-align:center;}
+  .solve-card .arrow-big{font-size:26px; color:var(--purple); margin:6px 0;}
+  .solve-card .solve-sub{font-size:12.5px; color:#6D5BC4; margin-top:10px; line-height:1.7;}
+  /* 目标圆环 */
+  .ring-wrap{background:#fff; border:1px solid var(--line); border-radius:12px; padding:8px 10px;}
+  /* 方案价值 左输入-中枢-右产出 */
+  .val-wrap{display:grid; grid-template-columns:290px 34px 330px 34px 1fr; align-items:center; gap:0;}
+  .val-stack{display:flex; flex-direction:column; gap:10px;}
+  .val-arrow{text-align:center; color:var(--blue); font-size:22px; font-weight:700;}
+  .val-mini-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .val-mini{background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px;}
+  .val-mini .vt{font-size:13.5px; font-weight:600; color:var(--blue-dark); margin-bottom:3px;}
+  .val-mini .vd{font-size:12px; color:var(--ink-2); line-height:1.6;}
+  /* 中枢辐射布局 */
+  .hub-wrap{position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; height:670px; margin-bottom:14px;}
+  .hub-ring{position:absolute; left:50%; top:50%; width:400px; height:400px; transform:translate(-50%,-50%); border:1.5px dashed #C7D6F2; border-radius:50%;}
+  .hub-ring2{position:absolute; left:50%; top:50%; width:560px; height:520px; transform:translate(-50%,-50%); border:1px dashed #E3EAF7; border-radius:50%;}
+  .hub-center{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:210px; height:210px; border-radius:50%; background:linear-gradient(150deg,#F3F0FF,#E4DCFF); border:2.5px solid var(--purple); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; box-shadow:0 10px 28px rgba(124,77,255,.20); z-index:2;}
+  .hub-center .hc-t{font-size:17px; font-weight:700; color:#4C1D95;}
+  .hub-center .hc-s{font-size:11.5px; color:#6D5BC4; margin-top:6px; line-height:1.6;}
+  .hub-card{position:absolute; width:285px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 16px; box-shadow:0 2px 10px rgba(31,45,61,.06); z-index:2;}
+  .hub-card h5{font-size:14px; color:var(--blue-dark); margin-bottom:5px; display:flex; align-items:center; gap:7px;}
+  .hub-card h5 .ic{width:24px; height:24px; border-radius:6px; background:var(--blue-light); color:var(--blue); display:inline-flex; align-items:center; justify-content:center; font-size:12px; flex:none;}
+  .hub-card ul{list-style:none;}
+  .hub-card ul li{font-size:12.5px; color:var(--ink-2); line-height:1.8; padding-left:13px; position:relative;}
+  .hub-card ul li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--blue);}
+  /* 卡片右上角产品图标 */
+  .icon-tr{position:absolute; top:12px; right:14px; display:flex; gap:5px;}
+  .icon-tr img{width:20px; height:20px; border-radius:5px;}
+  .card.has-icons{position:relative;}
+  /* ===== 动态效果 ===== */
+  /* 入场渐显 */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1; transform:none;}
+  .reveal.d1{transition-delay:.08s;} .reveal.d2{transition-delay:.16s;} .reveal.d3{transition-delay:.24s;}
+  /* 中枢双环缓转 */
+  @keyframes spin-slow{from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);}}
+  @keyframes spin-rev{from{transform:translate(-50%,-50%) rotate(360deg);} to{transform:translate(-50%,-50%) rotate(0deg);}}
+  .hub-ring{animation:spin-slow 46s linear infinite;}
+  .hub-ring2{animation:spin-rev 70s linear infinite;}
+  /* 中枢圆呼吸光晕 */
+  @keyframes hub-pulse{
+    0%,100%{box-shadow:0 10px 28px rgba(124,77,255,.20);}
+    50%{box-shadow:0 10px 40px rgba(124,77,255,.42);}
+  }
+  .hub-center{animation:hub-pulse 3.2s ease-in-out infinite;}
+  /* 目标圆环：中心轻微呼吸 + 虚线环缓转 */
+  @keyframes core-breath{0%,100%{transform:scale(1);} 50%{transform:scale(1.03);}}
+  .ring-core{transform-box:fill-box; transform-origin:center; animation:core-breath 3.2s ease-in-out infinite;}
+  @keyframes dash-rotate{to{stroke-dashoffset:-100;}}
+  .ring-dash{animation:dash-rotate 18s linear infinite;}
+  /* 流程箭头流动 */
+  @keyframes arrow-flow{0%,100%{opacity:.45; transform:translateX(0);} 50%{opacity:1; transform:translateX(5px);}}
+  .flow .arrow{animation:arrow-flow 1.8s ease-in-out infinite;}
+  .val-arrow{animation:arrow-flow 1.8s ease-in-out infinite;}
+  /* 痛点序号微光 */
+  .pain-row{transition:box-shadow .2s, transform .2s, border-color .2s;}
+  .pain-row:hover{box-shadow:0 4px 14px rgba(0,82,217,.10); transform:translateX(4px); border-color:#B9CCF0;}
+  /* 数据卡数字 */
+  .stat{transition:transform .25s ease, box-shadow .25s ease;}
+  .stat:hover{transform:translateY(-3px); box-shadow:0 8px 22px rgba(0,82,217,.12);}
+  /* 页签切换时整页内容上浮 */
+  .sheet.active{animation:fade .35s ease;}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none;} .hub-ring,.hub-ring2,.hub-center,.ring-core,.ring-dash,.flow .arrow,.val-arrow{animation:none;} }
+  @media (max-width:900px){ .g3,.g4{grid-template-columns:1fr 1fr;} .g2{grid-template-columns:1fr;} .pain-wrap{grid-template-columns:1fr;} .val-wrap{grid-template-columns:1fr;} }
+
+.mode-card{cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;}
+.mode-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,82,217,.14);}
+.mode-more{color:#0052D9;font-size:13px;font-weight:600;}
+.mmask{display:none;position:fixed;inset:0;background:rgba(15,35,75,.45);z-index:99;align-items:center;justify-content:center;padding:40px;}
+.mmask.on{display:flex;}
+.mbox{background:#fff;border-radius:14px;max-width:920px;width:100%;max-height:82vh;overflow:auto;padding:26px 30px;box-shadow:0 20px 60px rgba(0,40,120,.25);position:relative;}
+.mbox h3{margin-top:0;}
+.mclose{position:absolute;top:12px;right:14px;border:none;background:#F1F4FA;border-radius:8px;padding:5px 14px;cursor:pointer;font-size:14px;color:#445;}
+
+.illus-banner{width:100%; height:280px; object-fit:cover; object-position:center; border-radius:12px; border:1px solid var(--line); display:block;}
+.img-card{padding:0 !important; overflow:hidden; display:flex;}
+.img-card img{width:100%; height:100%; object-fit:cover; display:block; min-height:170px;}
+.pi{width:16px; height:16px; vertical-align:-3px; border-radius:3px; margin:0 1px;}
+.cap-grid{display:grid; gap:16px; grid-template-columns:repeat(3,1fr); grid-template-areas:"ca ca ca" "cb img cc" "cd img ce";}
+.cap-grid>*:nth-child(1){grid-area:ca;} .cap-grid>*:nth-child(2){grid-area:cb;}
+.cap-grid>*:nth-child(3){grid-area:cc;} .cap-grid>*:nth-child(4){grid-area:cd;}
+.cap-grid>*:nth-child(5){grid-area:ce;} .cap-grid>*:nth-child(6){grid-area:img;}
+.sec-grid{display:grid; gap:16px; grid-template-columns:repeat(3,1fr); grid-template-areas:"s1 s2 s3" "s4 img s5" "s6 img s7";}
+.sec-grid>*:nth-child(1){grid-area:s1;} .sec-grid>*:nth-child(2){grid-area:s2;}
+.sec-grid>*:nth-child(3){grid-area:s3;} .sec-grid>*:nth-child(4){grid-area:s4;}
+.sec-grid>*:nth-child(5){grid-area:s5;} .sec-grid>*:nth-child(6){grid-area:s6;}
+.sec-grid>*:nth-child(7){grid-area:s7;} .sec-grid>*:nth-child(8){grid-area:img;}
+.flow-row td{padding:6px 12px 16px !important; background:#FAFBFE;}
+.flow-toggle{cursor:pointer; border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#fff; transition:border-color .2s;}
+.flow-toggle:hover{border-color:#0052D9;}
+.flow-cap{font-size:12.5px; font-weight:700; color:#1F2D3D; margin-bottom:10px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.flow-tag{font-size:10.5px; font-weight:600; padding:2px 9px; border-radius:10px; flex:none;}
+.flow-tag.manual{background:#F1F4FA; color:#5A6B85;}
+.flow-tag.wb{background:#D8F3DC; color:#2D8A4E;}
+.flow-hint{margin-left:auto; font-size:11px; color:#0052D9; font-weight:600; flex:none;}
+.flow-toggle.open .flow-hint .hint-open{display:none;}
+.flow-hint .hint-close{display:none;}
+.flow-toggle.open .flow-hint .hint-close{display:inline;}
+.flowline{display:flex; align-items:stretch; flex-wrap:nowrap;}
+.fbox{flex:1 1 0; min-width:0; background:#fff; border:1px solid #C9D4E5; border-radius:8px; padding:6px 6px; font-size:10.6px; line-height:1.4; color:#33475E; text-align:center; display:flex; flex-direction:column; justify-content:center;}
+.fbox .step-no{display:block; font-size:9.5px; color:#8A97AB; margin-bottom:2px; font-weight:700;}
+.fbox.wb{background:#D8F3DC; border-color:#2D8A4E; color:#1B5E33; font-weight:600;}
+.fbox.wb .step-no{color:#2D8A4E;}
+.farrow{flex:none; align-self:center; color:#9AA9BE; font-size:12px; padding:0 3px;}
+.flow-after{display:none; margin-top:12px; border-top:1px dashed var(--line); padding-top:12px;}
+.flow-toggle.open .flow-after{display:block;}
+
+.demo-link{font-family:inherit;font-size:12.5px;display:inline-flex; align-items:center; gap:6px; font-weight:700; color:#0052D9; background:#EFF4FF; border:1px solid #B9CCF0; border-radius:20px; padding:6px 16px; cursor:pointer; text-decoration:none; transition:all .2s;}
+.demo-link:hover{background:#0052D9; color:#fff;}
+.dmask{display:none; position:fixed; inset:0; background:rgba(20,30,50,.55); z-index:9999; padding:24px;}
+.dmask.on{display:flex;}
+.dbox{position:relative; width:100%; height:100%; background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.25); display:flex; flex-direction:column;}
+.dbox iframe{flex:1; border:none; width:100%;}
+.dclose{position:absolute; top:12px; right:14px; z-index:2; border:none; background:#F1F4FA; border-radius:8px; padding:6px 16px; cursor:pointer; font-size:13px; color:#445; box-shadow:0 2px 8px rgba(0,0,0,.12);}
+
+.val-card{display:flex; gap:14px; align-items:center;}
+.val-card .vtx{flex:1; min-width:0;}
+.val-card .vimg{flex:none; width:158px; height:118px; object-fit:cover; border-radius:10px; border:1px solid var(--line);}
+
+.flowline{display:grid; gap:8px;}
+.flowline.c8{grid-template-columns:repeat(8,1fr);}
+.flowline.c9{grid-template-columns:repeat(9,1fr);}
+.fbox{position:relative;}
+.fbox.arr::before{content:'\2192'; position:absolute; left:-8px; top:50%; transform:translateY(-50%); color:#9AA9BE; font-size:10px;}
+.fbox.newstep{border-style:dashed; border-width:1.5px;}
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" src="wb-logo.png" alt="WorkBuddy">
+  <h1>华炬律所智慧办公升级项目方案</h1>
+  <div class="sub">以 WorkBuddy 为智能核心 · 融合企业微信 / OA / 腾讯会议 / 乐享</div>
+  <div class="header-right">呈报对象：山西华炬律师事务所<br>2026 年 11 月 ｜ V40</div>
+</header>
+
+<nav id="tabs">
+  <button class="tab-btn active"><span class="num">01</span>建设背景</button>
+  <button class="tab-btn"><span class="num">02</span>建设目标</button>
+  <button class="tab-btn"><span class="num">03</span>融合方案详情</button>
+  <button class="tab-btn"><span class="num">04</span>方案架构详情</button>
+  <button class="tab-btn"><span class="num">05</span>安全与实施保障</button>
+  <span class="pg-ind"><span id="pg">1 / 5</span> · 键盘 ← → 切换页签</span>
+</nav>
+
+<main>
+
+<!-- ============ 01 建设背景 ============ -->
+<section class="sheet active">
+  <div class="sheet-title"><h2>一、建设背景</h2><span class="en">Background</span></div>
+  <p class="sheet-desc">法律行业数字化转型进入智能化深水区，华炬律所的核心诉求已从单点工具升级转向<b>人、知识与流程的高效协同</b>。</p>
+
+  <div class="sec"><h4>（一）行业背景：法律行业数字化转型进入智能化深水区</h4><span>法律行业数字化转型进入智能化深水区</span></div>
+  <div class="card reveal">
+    <p>近年来，随着数字中国、法治中国建设的深入推进，法律服务行业的数字化转型已从“办公电子化”阶段迈入“业务智能化”阶段。律师行业作为知识密集型、合规敏感型行业，其核心竞争力高度依赖于人、知识与流程的高效协同。与此同时，大模型与智能体（Agent）技术的成熟，正在推动法律实务工作方式发生深刻变革——从合同审查、法律检索到文书起草、案件研判，人工智能正在从辅助工具演进为律师的“数字搭档”。</p>
+    <p>从行业趋势看，头部律所的竞争焦点正从“规模扩张”转向“人效与知识资产竞争”：谁能把分散在律师个人头脑中的经验沉淀为组织能力，谁能用智能化手段把律师从重复性事务中解放出来，谁就能在法律服务市场获得结构性优势。司法部及各地律师协会近年来持续推动律师行业信息化、规范化建设，利益冲突审查、执业档案管理、客户信息保护等环节的合规要求不断提高，也对律所的流程线上化与数据留痕能力提出了刚性要求。</p>
+  </div>
+
+  <div class="reveal" style="margin:2px 0 18px;"><img class="illus-banner" src="illus-law-office.png" alt="法律行业智能化转型"></div>
+
+  <div class="sec"><h4>（二）律所现状与核心诉求</h4><span>500 余人 · 16 个专业部门 · 500 余家顾问单位</span></div>
+  <div class="grid g3" style="margin-bottom:14px;">
+    <div class="stat reveal"><div class="v">500+</div><div class="k">律所员工规模<br>执业律师 400+ 人</div></div>
+    <div class="stat reveal"><div class="v">16</div><div class="k">专业法律部门<br>另设吕梁/海口/长治分所</div></div>
+    <div class="stat reveal"><div class="v">500+</div><div class="k">企业法律顾问单位<br>含省市县党委政府与国企</div></div>
+  </div>
+  <div class="card reveal" style="margin-bottom:14px;">
+    <p>华炬律所现有员工 500 余人，其中执业律师 400 余人，下设 16 个专业法律部门，并设有吕梁、海口、长治等分所，服务 500 余家企业法律顾问单位。随着业务规模持续扩大与总分所协同不断深化，律所在办公协同方面面临沟通入口分散、流程线上化不足、知识沉淀薄弱、会议协同高频低效、智能化应用待体系化等突出诉求，亟需以智能化手段系统性破局。华炬律所正处于<b>“团队化改造 + 全国化扩张”</b>的关键发展窗口期，本项目不仅是一次办公工具升级，更是律所面向未来五年竞争格局的<b>战略性数字基础设施建设</b>，项目的核心诉求与战略价值体现在四个层面：</p>
+  </div>
+  <div class="grid g2">
+    <div class="card reveal val-card"><div class="vtx"><h3><span class="ic">数</span>沉淀全域业务数据，形成律所核心数据资产<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.6 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.6 3 8 3s8-1.34 8-3"/></svg></span></h3><p>目前沟通记录、办案过程、审批流转等业务过程性数据高度分散，缺乏统一沉淀。本项目通过统一平台将沟通、办案、会议、知识等全链路数据收敛汇聚，把“流动的业务过程”转化为“可复用的数据资产”，为律所智能化运营奠定数据底座。</p></div><img class="vimg" src="illus-data-asset.png" alt="沉淀全域业务数据，形成律所核心数据资产"></div>
+    <div class="card reveal val-card"><div class="vtx"><h3><span class="ic">效</span>以 AI 替代繁琐人工操作，系统性提升协同效率<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 11-14h-8l1-6z"/></svg></span></h3><p>立案检索、利益冲突比对、文书起草、会议纪要等高频低值工作长期占用律师大量时间。通过 AI 智能体替代繁琐人工操作，解决律所内部协同低效、管理数据分散的结构性问题，让律师聚焦专业判断。</p></div><img class="vimg" src="illus-ai-boost.png" alt="以 AI 替代繁琐人工操作，系统性提升协同效率"></div>
+    <div class="card reveal val-card"><div class="vtx"><h3><span class="ic">扩</span>支撑全国化战略扩张与大型项目承接<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg></span></h3><p>面对北京分所扩容与全国市场拓展，律所需要借助 AI 快速补齐知识短板、拉齐各地团队的专业能力水位，提升大型、跨地域项目的承接与交付能力，在同质化竞争中建立差异化优势。</p></div><img class="vimg" src="illus-expansion.png" alt="支撑全国化战略扩张与大型项目承接"></div>
+    <div class="card reveal val-card"><div class="vtx"><h3><span class="ic">标</span>打造行业标杆，形成品牌效应<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0V4z"/><path d="M7 6H5a2 2 0 0 0 0 4h2"/><path d="M17 6h2a2 2 0 0 1 0 4h-2"/></svg></span></h3><p>通过率先在区域律所中完成 AI 办公体系部署，向客户与行业高调展示数字化转型成果，形成“智慧律所”的品牌示范效应，反哺市场拓展与人才吸引。</p></div><img class="vimg" src="illus-brand.png" alt="打造行业标杆，形成品牌效应"></div>
+  </div>
+
+</section>
+
+<!-- ============ 02 建设目标 ============ -->
+<section class="sheet">
+  <div class="sheet-title"><h2>二、建设目标</h2><span class="en">Objectives</span></div>
+  <div class="sec"><h4>（一）总体目标</h4></div>
+  <p class="sheet-desc">总体目标：以 WorkBuddy 为智能中枢，融合企业微信、OA 办公自动化系统、腾讯会议、乐享知识库，为华炬律所构建<b>“一个智能工作台统领、五大平台协同联动”</b>的新一代智慧办公体系，实现<b>“人通过智能中枢使用系统、智能体通过智能中枢调用系统、业务流程反向调用智能体”</b>的三位一体智能化办公模式。</p>
+  <p class="sheet-desc">本方案最大的特色是<b>“流程不动、数据不搬、AI 上岗”</b>：完整保留律所现有 OA 及全部业务系统，<b>不替换、不推倒重建</b>，仅通过开放 API 接口打通，现有投资全部保留；业务数据继续留存在原有系统中，智能体按授权接口调用，<b>不做非必要的数据复制与搬迁</b>，从根上规避迁移风险；员工仍从企业微信、OA、腾讯会议等熟悉入口发起工作，AI 处理结果回流至熟悉界面，<b>零学习成本、零切换损耗</b>。WorkBuddy 仅以<b>“AI 加速引擎”</b>的角色嵌入现有工作流，为现有系统叠加智能体能力，<b>快则数周见效</b>，避免传统信息化改造的长周期与不确定性；并按三期路径渐进推进，<b>每一阶段可验收、可回退，风险全程可控</b>。</p>
+  <p class="sheet-desc">同时，本项目将沟通协同、流程审批、会议内容等<b>业务数据</b>，与法律文书、办案经验、研究成果等<b>知识成果</b>，统一沉淀至<b>乐享企业知识库</b>：一方面作为律所的<b>企业级知识资产存储</b>，实现业务过程数据与知识成果的集中留存、合规管理与全所复用；另一方面作为 WorkBuddy 智能体的<b>AI 知识库</b>，为知识问答、文书起草、案件研判等智能场景提供权威、可控的知识来源，<b>为律所后续办公提效提供知识库层面的持续支撑</b>。</p>
+
+  <div class="sec"><h4>（二）具体目标</h4><span>圆心为核心目标，四环协同支撑</span></div>
+  <div class="ring-wrap">
+    <svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" style="width:100%; max-width:960px; display:block; margin:0 auto;">
+      <ellipse class="ring-dash" cx="340" cy="210" rx="252" ry="152" fill="none" stroke="#C7D6F2" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <line x1="340" y1="112" x2="340" y2="100" stroke="#B0B0B0" stroke-width="1.2"/>
+      <line x1="438" y1="210" x2="478" y2="210" stroke="#B0B0B0" stroke-width="1.2"/>
+      <line x1="340" y1="308" x2="340" y2="312" stroke="#B0B0B0" stroke-width="1.2"/>
+      <line x1="242" y1="210" x2="202" y2="210" stroke="#B0B0B0" stroke-width="1.2"/>
+      <g class="ring-core">
+      <circle cx="340" cy="210" r="82" fill="#F3F0FF" stroke="#7C4DFF" stroke-width="2.5"/>
+      <text x="340" y="182" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="700" fill="#4C1D95">智能工作台</text>
+      <text x="340" y="197" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#6D5BC4">WorkBuddy 智能核心 · 全员可用</text>
+      <text x="340" y="212" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#5B4FA8">以 WorkBuddy 为全员智能工作台，</text>
+      <text x="340" y="224" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#5B4FA8">构建律所专属智能体体系，</text>
+      <text x="340" y="236" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#5B4FA8">让 AI 能力安全、可控地融入律师</text>
+      <text x="340" y="248" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#5B4FA8">日常执业与行政办公全流程。</text>
+      </g>
+      <g>
+        <rect x="240" y="8" width="200" height="92" rx="10" fill="#E3F2FD" stroke="#1976D2" stroke-width="1.5"/>
+        <text x="340" y="28" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1A">协同办公</text>
+        <text x="340" y="43" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#1976D2">企微 · 组织连接与沟通留痕</text>
+        <text x="340" y="60" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">以企业微信为律所协同办公入口，</text>
+        <text x="340" y="73" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">实现组织通讯录、即时沟通统一管理，</text>
+        <text x="340" y="86" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">内部信息全程留存、可追溯。</text>
+        <rect x="478" y="164" width="196" height="92" rx="10" fill="#FFF3E0" stroke="#EF6C00" stroke-width="1.5"/>
+        <text x="576" y="184" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1A">流程在线</text>
+        <text x="576" y="199" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#EF6C00">OA · 审批随时随地可办</text>
+        <text x="576" y="216" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">以 OA 承载案件立项、利冲审查、</text>
+        <text x="576" y="229" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">用章用印、费用报销等核心流程，</text>
+        <text x="576" y="242" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">与企业微信深度集成，随时随地可办。</text>
+        <rect x="240" y="312" width="200" height="92" rx="10" fill="#E8EAF6" stroke="#3949AB" stroke-width="1.5"/>
+        <text x="340" y="332" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1A">会议提效</text>
+        <text x="340" y="347" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#3949AB">腾讯会议 · 全流程闭环</text>
+        <text x="340" y="364" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">以腾讯会议承载客户会谈、案件研讨、</text>
+        <text x="340" y="377" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">总分所例会，实现会议预约、召开、</text>
+        <text x="340" y="390" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">录制、纪要、督办的全流程闭环。</text>
+        <rect x="6" y="164" width="196" height="92" rx="10" fill="#FCE4EC" stroke="#C2185B" stroke-width="1.5"/>
+        <text x="104" y="184" text-anchor="middle" font-family="sans-serif" font-size="12.5" font-weight="600" fill="#1A1A1A">知识沉淀</text>
+        <text x="104" y="199" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#C2185B">乐享 · 知识资产全所复用</text>
+        <text x="104" y="216" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">以乐享知识库构建统一知识资产体系，</text>
+        <text x="104" y="229" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">沉淀文书模板、办案指引、研究成果，</text>
+        <text x="104" y="242" text-anchor="middle" font-family="sans-serif" font-size="8.8" fill="#555">支撑知识复用与新人培养。</text>
+      </g>
+    </svg>
+  </div>
+
+
+</section>
+
+<!-- ============ 04 融合方案详情 ============ -->
+<section class="sheet">
+  <div class="sheet-title"><h2>三、方案详情：以 WorkBuddy 为智能中枢的融合方案</h2><span class="en">Solution Detail</span></div>
+  <p class="sheet-desc">核心设计理念<b>“智能中枢 + 系统融合”</b>：WorkBuddy 不替代任何业务系统，而是作为 AI 加速引擎嵌入律所现有工作流——流程不动、数据不搬，向上服务人，向下通过开放接口调用系统，横向连接流程。</p>
+
+  <div class="sec"><h4>（一）总体思路</h4><span>点击卡片查看每种模式的完整解读</span></div>
+  <div class="grid g2">
+    <div class="card reveal mode-card" onclick="openMode('m1')"><h3><span class="ic">一</span>员工直接使用 WorkBuddy<img src="icons/workbuddy.png" style="width:20px;height:20px;border-radius:4px;margin-left:auto;flex:none;"></h3><p>员工打开 WorkBuddy 客户端，以对话方式直接发起任务，由 WorkBuddy 智能中枢调度各系统完成。</p><span class="mode-more">点击查看完整解读 →</span></div>
+    <div class="card reveal mode-card" onclick="openMode('m2')"><h3><span class="ic">二</span>人通过企业微信调用系统<img src="icons/qiye_weixin.png" style="width:20px;height:20px;border-radius:4px;margin-left:auto;flex:none;"></h3><p>员工在企业微信中以消息、对话方式提出需求，企业微信经 WorkBuddy 智能中枢调度各业务系统完成跨系统操作，结果回流企业微信。</p><span class="mode-more">点击查看完整解读 →</span></div>
+    <div class="card reveal mode-card" onclick="openMode('m3')"><h3><span class="ic">三</span>人通过智能体应用调用系统<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="14" height="10" rx="3"/><circle cx="9.5" cy="14" r="1.3"/><circle cx="14.5" cy="14" r="1.3"/><path d="M12 9V5"/><circle cx="12" cy="4" r="1"/></svg></span></h3><p>智能体应用基于 WorkBuddy 低门槛创建；创建完成后员工直接使用智能体，由智能体按预置权限直接调用各系统接口，执行多步骤复合任务。</p><span class="mode-more">点击查看完整解读 →</span></div>
+    <div class="card reveal mode-card" onclick="openMode('m4')"><h3><span class="ic">四</span>系统反向调用智能体<img src="icons/oa.png" style="width:20px;height:20px;border-radius:4px;margin-left:auto;flex:none;"></h3><p>智能体可作为服务嵌入 OA 等业务系统的流程节点，实现“流程走到哪、AI 帮到哪”。</p><span class="mode-more">点击查看完整解读 →</span></div>
+  </div>
+
+  <div class="sec"><h4>（二）首批演示 Demo 方向</h4><span>两个正式演示 + 一个备选方向 · 用于合伙人会议汇报与场景化验证</span></div>
+  <p class="sheet-desc" style="margin-bottom:14px;">为便于律所管理层直观评估方案成效，建议首批制作两个演示 Demo，并预留一个备选方向，用于合伙人会议汇报与场景化验证：</p>
+  <table class="reveal">
+    <tr><th style="width:17%;">Demo</th><th style="width:33%;">演示内容</th><th style="width:20%;">调用系统</th><th style="width:30%;">演示要点</th></tr>
+    <tr><td><b>Demo 1：立案智能审批</b></td><td>律师在企业微信发起 OA 立案申请，审批助手智能体自动完成利益冲突检索比对，生成风险提示与审查建议并推送审批人</td><td><img class="pi" src="icons/qiye_weixin.png" alt="企业微信">企业微信 + <img class="pi" src="icons/oa.png" alt="OA">OA + <img class="pi" src="icons/workbuddy.png" alt="WorkBuddy">WorkBuddy</td><td>体现“流程走到哪、AI 帮到哪”：利冲初审从人工检索小时级缩短至分钟级，审批全程留痕可审计</td></tr>
+    <tr class="flow-row"><td colspan="4">
+      <div class="flow-toggle" onclick="this.classList.toggle('open')">
+        <div class="flow-cap">Demo 1 现状流程<span class="flow-tag manual">全人工 · 7 步</span><span class="flow-hint"><span class="hint-open">▾ 点击展开「引入本方案后」流程</span><span class="hint-close">▴ 点击收起「引入本方案后」流程</span></span></div>
+        <div class="flowline c8"><div class="fbox"><span class="step-no">1 · 人工</span>收集案件信息</div><div class="fbox arr"><span class="step-no">2 · 人工</span>提取信息并选择案件类型</div><div class="fbox arr"><span class="step-no">3 · 人工</span>发起利冲预检</div><div class="fbox arr"><span class="step-no">4 · 人工</span>填写立案申请单</div><div class="fbox arr"><span class="step-no">5 · 人工</span>提交立案申请</div><div class="fbox arr"><span class="step-no">6 · 人工</span>联系利冲专员二次复核</div><div class="fbox arr"><span class="step-no">7 · 人工</span>利冲专员批复，完成立案</div><div></div></div>
+        <div class="flow-after">
+          <div class="flow-cap">引入本方案后<span class="flow-tag wb">WorkBuddy 参与 · 8 步</span><span style="font-size:10.5px;color:#2D8A4E;font-weight:600;">绿色 = WorkBuddy 替代/承接原人工步骤 · 虚线 = 新增环节</span></div>
+          <div class="flowline c8"><div class="fbox"><span class="step-no">1 · 人工</span>收集案件信息</div><div class="fbox wb arr"><span class="step-no">2 · WB</span>自动提取信息并识别案件类型</div><div class="fbox wb arr"><span class="step-no">3 · WB</span>自动完成利冲预检</div><div class="fbox wb arr"><span class="step-no">4 · WB</span>自动填写立案申请单并向律师发送总结</div><div class="fbox arr"><span class="step-no">5 · 人工</span>律师确认后提交</div><div class="fbox wb arr"><span class="step-no">6 · WB</span>经企业微信联系利冲专员复核</div><div class="fbox arr"><span class="step-no">7 · 人工</span>利冲专员批复</div><div class="fbox wb arr newstep"><span class="step-no">8 · WB · 新增</span>过程与结果落盘乐享，形成知识库</div></div>
+        </div>
+      </div>
+    </td></tr>
+    <tr class="flow-row"><td colspan="4" style="padding-top:0;">
+      <button type="button" class="demo-link" onclick="openDemo('https://workbuddy-space-static.codebuddy.work/page/ZbFKubESJntCQWwTWuMVsg/NoE8e1NGvnRq/%E6%99%BA%E6%85%A7%E5%BE%8B%E6%89%80%E6%96%B9%E6%A1%88-%E5%9C%BA%E6%99%AF%E4%B8%80.html','智慧律所方案-场景一.html')">▶ 演示 Demo：立案智能审批（点击弹出演示页面）</button>
+    </td></tr>
+    <tr><td><b>Demo 2：客户接待与文书闭环</b></td><td>线上客户接待经腾讯会议记录，AI 自动提炼谈判要点；确认委托意向后自动起草委托书与合同文本并推送客户</td><td><img class="pi" src="icons/tencent_meeting.png" alt="腾讯会议">腾讯会议 + <img class="pi" src="icons/workbuddy.png" alt="WorkBuddy">WorkBuddy + <img class="pi" src="icons/qiye_weixin.png" alt="企业微信">企业微信 + <img class="pi" src="icons/lexiang.png" alt="乐享">乐享</td><td>体现从沟通到文书生成的完整闭环：接待记录自动化、文书起草分钟级产出、客户体验专业流畅</td></tr>
+    <tr class="flow-row"><td colspan="4">
+      <div class="flow-toggle" onclick="this.classList.toggle('open')">
+        <div class="flow-cap">Demo 2 现状流程<span class="flow-tag manual">全人工 · 8 步</span><span class="flow-hint"><span class="hint-open">▾ 点击展开「引入本方案后」流程</span><span class="hint-close">▴ 点击收起「引入本方案后」流程</span></span></div>
+        <div class="flowline c9"><div class="fbox"><span class="step-no">1 · 人工</span>收集诉求单、立案申请单、证据材料</div><div class="fbox arr"><span class="step-no">2 · 人工</span>信息整理、总结</div><div class="fbox arr"><span class="step-no">3 · 人工</span>根据律所标准文件撰写律师函</div><div class="fbox arr"><span class="step-no">4 · 人工</span>OA 提交</div><div class="fbox arr"><span class="step-no">5 · 人工</span>整理函件报审信息并填写 OA 报审表单</div><div class="fbox arr"><span class="step-no">6 · 人工</span>提交表单</div><div class="fbox arr"><span class="step-no">7 · 人工</span>找主任审核</div><div class="fbox arr"><span class="step-no">8 · 人工</span>主任 OA 确认</div><div></div></div>
+        <div class="flow-after">
+          <div class="flow-cap">引入本方案后<span class="flow-tag wb">WorkBuddy 参与 · 9 步</span><span style="font-size:10.5px;color:#2D8A4E;font-weight:600;">绿色 = WorkBuddy 替代/承接原人工步骤 · 虚线 = 新增环节</span></div>
+          <div class="flowline c9"><div class="fbox"><span class="step-no">1 · 人工</span>收集诉求单、立案申请单、证据材料</div><div class="fbox wb arr"><span class="step-no">2 · WB</span>信息整理、总结</div><div class="fbox wb arr"><span class="step-no">3 · WB</span>根据信息选择标准文件撰写律师函，并发送企微消息给律师</div><div class="fbox arr"><span class="step-no">4 · 人工</span>OA 提交</div><div class="fbox wb arr"><span class="step-no">5 · WB</span>整理函件报审信息并填写 OA 报审表单，发企微消息给律师</div><div class="fbox arr"><span class="step-no">6 · 人工</span>提交表单</div><div class="fbox wb arr"><span class="step-no">7 · WB</span>发企微消息给主任审核</div><div class="fbox arr"><span class="step-no">8 · 人工</span>主任 OA 确认</div><div class="fbox wb arr newstep"><span class="step-no">9 · WB · 新增</span>落盘乐享，律所知识库</div></div>
+        </div>
+      </div>
+    </td></tr>
+    <tr class="flow-row"><td colspan="4" style="padding-top:0;">
+      <button type="button" class="demo-link" onclick="openDemo('https://workbuddy-space-static.codebuddy.work/page/43dWumqwJvCcgmzuqZV6Ch/4xOXI1D9Et2o/%E5%9C%BA%E6%99%AF2-1118.html','智慧律所方案-场景二v2.html')">▶ 演示 Demo：客户接待与文书闭环（点击弹出演示页面）</button>
+    </td></tr>
+    <tr><td><b>Demo 3（备选）：团队化协同审批</b></td><td>模拟团队化改造后普通律师发起立案、团队长在线审批与用印的完整流转，以及过程数据沉淀与风险提示</td><td><img class="pi" src="icons/qiye_weixin.png" alt="企业微信">企业微信 + <img class="pi" src="icons/oa.png" alt="OA">OA + <img class="pi" src="icons/workbuddy.png" alt="WorkBuddy">WorkBuddy</td><td>体现方案对团队化组织变革的前瞻适配能力</td></tr>
+  </table>
+
+  <div class="sec"><h4>（三）律所典型智能应用场景</h4><span>首批落地八大场景 · 场景描述 · 调用链路 · 预期效果</span></div>
+  <div class="card reveal" style="margin-bottom:14px;"><p>结合前期九大场景演示成果，本项目首批落地六大场景，每个场景均明确调用链路与预期效果；同时将客户接待与合同起草、团队化协同与审批流转纳入演示验证与后续推广范围。</p></div>
+  <div class="grid g2">
+    <div class="card reveal"><h3><span class="ic">会</span>1. 会议纪要与督办<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/><circle cx="9" cy="10" r="1.3"/><circle cx="15" cy="10" r="1.3"/></svg></span></h3><p><b>场景描述</b>：客户会谈、案件研讨、总分所例会结束后，自动生成结构化会议纪要。</p><p><b>调用链路</b>：腾讯会议录制转写 → WorkBuddy 会议助手提炼决议与待办 → 纪要沉淀至乐享知识库 → 待办经企业微信推送责任人并跟踪闭环。</p><p><b>预期效果</b>：纪要从“会后半天整理”变为“会后即时生成”，决议事项有人盯、有回音。</p></div>
+    <div class="card reveal"><h3><span class="ic">审</span>2. 合同智能审查<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg></span></h3><p><b>场景描述</b>：律师收到合同文本后，由智能体完成初审与风险标注。</p><p><b>调用链路</b>：律师在 WorkBuddy 提交合同 → 文书助手调用乐享中的审查要点库逐条比对 → 输出风险清单与修改建议。</p><p><b>预期效果</b>：常规条款审查由智能体兜底，律师聚焦商业条款与重大风险，审查口径全所统一。</p></div>
+    <div class="card reveal"><h3><span class="ic">文</span>3. 法律文书起草<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></span></h3><p><b>场景描述</b>：起诉状、律师函、法律意见书等高频文书的智能起草。</p><p><b>调用链路</b>：律师描述案件要素 → 文书助手调用乐享文书模板库 → 生成初稿并做要素完整性校验。</p><p><b>预期效果</b>：文书起草从“从零写”变为“改初稿”，年轻律师产出质量向资深律师看齐。</p></div>
+    <div class="card reveal"><h3><span class="ic">研</span>4. 案件研判辅助<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.5-4.5"/></svg></span></h3><p><b>场景描述</b>：判决书解读、类案要点提炼、常见案件责任分析。</p><p><b>调用链路</b>：律师上传判决书或描述案情 → 智能体提炼争议焦点与裁判要旨 → 结合乐享类案库给出研判参考。</p><p><b>预期效果</b>：研判准备工作显著提速，为律师策略讨论提供结构化底稿。</p></div>
+    <div class="card reveal"><h3><span class="ic">讯</span>5. 法律知识服务<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span></h3><p><b>场景描述</b>：每日法律资讯推送、新法速递解读、内部知识问答。</p><p><b>调用链路</b>：知识问答智能体定时汇总资讯 → 经企业微信推送至相关专业部门群 → 律师可随时向智能体追问。</p><p><b>预期效果</b>：全所信息同步效率提升，专业知识随问随答。</p></div>
+    <div class="card reveal"><h3><span class="ic">政</span>6. 行政办公助手<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span></h3><p><b>场景描述</b>：报销、考勤、用章等行政事务的咨询与办理指引。</p><p><b>调用链路</b>：员工向 WorkBuddy 提问 → 行政服务智能体解答并引导至 OA 对应流程 → 可对话式直接发起流程。</p><p><b>预期效果</b>：行政咨询从“找人事问”变为“问智能体”，行政团队专注高价值事务。</p></div>
+    <div class="card reveal"><h3><span class="ic">客</span>7. 客户接待与合同起草<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 21v-1.5A5.5 5.5 0 0 1 8.5 14h1A5.5 5.5 0 0 1 15 19.5V21"/><path d="M17 8h5"/><path d="M19.5 5.5v5"/></svg></span></h3><p><b>场景描述</b>：客户接待、招投标洽谈等场景下，线上会议内容自动记录并提炼谈判要点，确认委托意向后自动起草并推送文书。</p><p><b>调用链路</b>：腾讯会议记录接待过程 → WorkBuddy 提炼谈判要点与关键条款 → 确认委托意向 → 自动起草委托书与合同文本 → 经企业微信推送客户确认。</p><p><b>预期效果</b>：接待记录零人工成本，从沟通到文书生成形成闭环，委托转化响应速度显著提升。</p></div>
+    <div class="card reveal"><h3><span class="ic">团</span>8. 团队化协同与审批流转<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20v-1A5.5 5.5 0 0 1 8 13.5h2a5.5 5.5 0 0 1 5.5 5.5v1"/><circle cx="17.5" cy="9" r="2.4"/><path d="M21.5 20v-.8a4.4 4.4 0 0 0-3.2-4.2"/></svg></span></h3><p><b>场景描述</b>：适配团队化改造后的约 80 个业务团队，支持团队内部的审批流转与过程数据沉淀。</p><p><b>调用链路</b>：普通律师在 WorkBuddy 或企业微信发起立案等流程 → 直接推送团队长审批与用印 → 团队聊天、文件流转等过程数据统一沉淀 → AI 定期分析潜在风险并提示管理层。</p><p><b>预期效果</b>：团队化审批权责清晰、流转高效，过程数据反哺律所风险管理与经营决策。</p></div>
+  </div>
+
+</section>
+
+<!-- ============ 04 方案架构详情 ============ -->
+<section class="sheet">
+  <div class="sheet-title"><h2>四、方案架构详情</h2><span class="en">Architecture Detail</span></div>
+  <p class="sheet-desc">整体架构概括为<b>“一个智能核心、四大业务系统、全员统一接入”</b>；技术架构自下而上分为六层；业务架构围绕“执业办案、客户服务、内部管理、知识传承”四大业务域展开；数据架构遵循“分类清晰、流向明确、安全可控”的原则。</p>
+
+  <div class="sec"><h4>（一）整体架构</h4><span>一个智能核心 · 四大业务系统协同 · 含交互层</span></div>
+<div class="fig reveal"><img src="arch-overall-v2.png" alt="整体架构图"></div>
+  <p class="figcap reveal">图 1　整体架构图</p>
+
+  <div class="sec"><h4>架构分层说明</h4></div>
+  <div class="grid g2">
+    <div class="card reveal"><h3><span class="ic">顶</span>顶层：用户层</h3><p>执业律师、合伙人/管理者、行政运营人员全员接入。用户既可以使用 WorkBuddy 作为智能工作台，直接或者以智能体的方式调用企业微信、OA、腾讯会议、乐享等系统的能力，也可以直接使用对应的业务系统。</p></div>
+    <div class="card reveal"><h3><span class="ic">交</span>交互层</h3><p>员工通过企业微信、WorkBuddy 客户端或智能体应用与智能中枢交互——企业微信经智能中枢调度业务系统，智能体应用基于 WorkBuddy 创建后直接调用业务系统。</p></div>
+    <div class="card reveal core-card"><h3><span class="ic">调</span>调度层：智能中枢</h3><p>WorkBuddy 作为全所唯一的智能核心，承担业务系统调用、数据分析处理与智能体搭建，是人、智能体与业务系统之间的统一调度者。</p></div>
+    <div class="card reveal"><h3><span class="ic">底</span>底层：业务系统层</h3><p>企业微信、OA、腾讯会议、乐享作为地位平等的专业业务系统，分别承载沟通、流程、会议、知识职能：既可被用户直接使用，也统一对智能中枢开放能力，接受 WorkBuddy 及其智能体的调用。</p></div>
+  </div>
+<div class="sec"><h4>（二）技术架构</h4><span>六层体系</span></div>
+  <div class="fig reveal"><img src="arch-tech.png" alt="技术架构图"></div>
+  <p class="figcap reveal">图 2　技术架构图</p>
+  <div class="grid g3">
+    <div class="card reveal"><h3><span class="ic">础</span>基础设施层</h3><p>依托腾讯云安全可靠的云计算基础设施，提供计算、存储、网络与安全防护能力，支持系统的快速开通与弹性扩展。</p></div>
+    <div class="card reveal"><h3><span class="ic">资</span>数据资源层</h3><p>包括组织身份数据、流程业务数据、会议内容数据、知识资产数据，通过统一的数据治理与分级分类管理，为上层应用与智能体提供数据支撑。</p></div>
+    <div class="card reveal"><h3><span class="ic">集</span>集成能力层</h3><p>通过各平台开放 API、消息推送、单点登录（SSO）、连接器与 Webhook 机制，实现智能中枢与业务系统之间的系统互联与数据互通；统一身份认证确保“一个账号走全所”。</p></div>
+    <div class="card reveal"><h3><span class="ic">系</span>业务系统层</h3><p>企业微信、OA、腾讯会议、乐享四大业务系统承载具体业务能力——企业微信为协同办公平台，并支持以 H5 的方式挂载各系统应用，OA 承载流程管理，腾讯会议承载会议协同，乐享承载知识管理。</p></div>
+    <div class="card reveal core-card"><h3><span class="ic">枢</span>智能中枢层</h3><p>WorkBuddy 提供大模型接入、智能体搭建、业务系统调用与数据分析、权限管控能力，是智能体构建、运行与调度的核心。</p></div>
+    <div class="card reveal"><h3><span class="ic">呈</span>应用呈现层</h3><p>面向律师、合伙人、行政人员等不同角色，通过业务系统入口、PC 端、移动端与 WorkBuddy 工作台提供统一、一致的使用体验。</p></div>
+  </div>
+
+<div class="sec"><h4>（三）业务架构</h4><span>四大业务域 · 智能中枢横向贯通</span></div>
+  <div class="fig reveal"><img src="arch-biz.png" alt="业务架构图"></div>
+  <p class="figcap reveal">图 3　业务架构图</p>
+  <table>
+    <tr><th>业务域</th><th>核心业务场景</th><th>承载平台与智能体</th></tr>
+    <tr><td><b>执业办案</b></td><td>案件立项、利冲审查、文书起草、合同审查、案件研讨</td><td>OA + WorkBuddy 审批助手/文书助手 + 腾讯会议</td></tr>
+    <tr><td><b>客户服务</b></td><td>客户沟通、远程会谈、法律顾问服务、服务留痕</td><td>企业微信 + 腾讯会议 + WorkBuddy 会议助手</td></tr>
+    <tr><td><b>内部管理</b></td><td>行政审批、财务报销、人事考勤、通知公告</td><td>OA + 企业微信 + WorkBuddy 行政服务智能体</td></tr>
+    <tr><td><b>知识传承</b></td><td>知识沉淀、专业培训、新人培养、研究成果管理</td><td>乐享 + WorkBuddy 知识问答智能体</td></tr>
+  </table>
+  <div class="card reveal" style="margin-top:14px;"><p>四大业务域通过智能中枢实现横向贯通：办案过程沉淀的知识进入乐享，客户服务形成的纪要支撑办案，内部管理流程产生的数据反哺管理决策，形成“业务产生知识、知识赋能业务”的良性循环。</p></div>
+
+  <div class="sec"><h4>角色视角</h4><span>体系建成后各角色的日常工作方式</span></div>
+  <table>
+    <tr><th>角色</th><th>主要入口</th><th>高频场景</th><th>常用智能体</th></tr>
+    <tr><td><b>合伙人 / 管理者</b></td><td>WorkBuddy + 企业微信</td><td>审批决策、经营数据问询、案件风险把控</td><td>审批助手、知识问答</td></tr>
+    <tr><td><b>执业律师</b></td><td>WorkBuddy</td><td>文书起草、合同审查、案件研判、客户会谈</td><td>文书助手、会议助手</td></tr>
+    <tr><td><b>实习律师 / 新人</b></td><td>WorkBuddy + 乐享</td><td>学习培训、模板查询、知识问答</td><td>知识问答、文书助手</td></tr>
+    <tr><td><b>行政运营人员</b></td><td>OA + 企业微信 + WorkBuddy</td><td>流程管理、会务组织、行政服务</td><td>行政服务、会议助手</td></tr>
+    <tr><td><b>系统管理员</b></td><td>各系统管理后台</td><td>账号权限、智能体审批、运行审计</td><td>—</td></tr>
+  </table>
+
+  <div class="sec"><h4>（四）数据架构</h4><span>分类清晰 · 流向明确 · 安全可控</span></div>
+  <div class="fig reveal"><img src="arch-data.png" alt="数据架构图"></div>
+  <p class="figcap reveal">图 4　数据架构图</p>
+  <div class="grid g2">
+    <div class="card reveal"><h3><span class="ic">类</span>数据分类</h3><p>将律所数据划分为六类——组织与身份数据（企业微信通讯录、账号权限）、沟通协同数据（企业微信消息与协同记录）、流程业务数据（OA 审批单、案件立项信息）、会议内容数据（腾讯会议录制与转写）、内容知识数据（乐享文书模板、研究成果）、运行审计数据（操作日志、访问记录）。</p></div>
+    <div class="card reveal"><h3><span class="ic">向</span>数据流向</h3><p>各业务系统产生的数据按主题汇聚，知识类数据经审核后沉淀至乐享知识库，作为 WorkBuddy 智能体的知识来源；流程与业务数据保留在 OA 源系统，智能体按授权接口调用，不做非必要的数据复制。</p></div>
+    <div class="card reveal"><h3><span class="ic">治</span>知识治理</h3><p>建立“知识生产—审核—入库—应用—更新”的全生命周期管理机制，明确各专业部门的知识维护责任，确保智能体引用的知识权威、准确、及时。</p></div>
+    <div class="card reveal"><h3><span class="ic">级</span>数据分级</h3><p>按照律师行业保密要求，对涉及客户信息、案件材料的数据实施最高级别管控，未经授权不进入任何模型训练与外部传输环节。</p></div>
+  </div>
+
+  <div class="sec"><h4>数据分级管控</h4></div>
+  <table>
+    <tr><th>级别</th><th>数据类型</th><th>管控措施</th></tr>
+    <tr><td><b>核心密级</b></td><td>客户身份信息、案件材料、在办案件策略</td><td>仅限授权人员访问；不进入智能体知识挂载范围；禁止外传与出境</td></tr>
+    <tr><td><b>内部敏感</b></td><td>审批单据、财务数据、人事信息</td><td>按角色授权访问；智能体只读调用；调用留痕审计</td></tr>
+    <tr><td><b>内部共享</b></td><td>文书模板、办案指引、培训课件、公开研究成果</td><td>全所共享；可作为智能体知识来源</td></tr>
+    <tr><td>公开</td><td>律所宣传资料、公开发表文章</td><td>常规管理</td></tr>
+  </table>
+</section>
+
+<!-- ============ 09 安全与实施保障 ============ -->
+<section class="sheet">
+  <div class="sheet-title"><h2>五、安全方案 / 六、实施路径与保障</h2><span class="en">Security &amp; Delivery</span></div>
+  <p class="sheet-desc">律师行业对客户信息与案件材料的保密要求极高，本项目从多个维度构建安全体系，并按三阶段推进落地。</p>
+
+  <div class="sec"><h4>五、安全方案</h4><span>身份、数据、应用、模型、合规、管控、审计</span></div>
+  <div class="sec-grid">
+    <div class="card reveal"><h3><span class="ic">身</span>身份与账号安全</h3><p>统一身份认证与单点登录，账号与组织通讯录联动，人员离职即时关停全部系统权限，杜绝账号遗留风险；支持聊天水印、敏感操作二次验证。</p></div>
+    <div class="card reveal"><h3><span class="ic">数</span>数据安全</h3><p>通信与存储全程加密；客户信息、案件材料实行分级分类管控；智能体访问知识库与业务数据遵循最小权限原则，按角色与场景授权。</p></div>
+    <div class="card reveal"><h3><span class="ic">用</span>应用与智能体安全</h3><p>智能体实行“创建审批、权限预置、行为留痕”管理，智能体可调用的系统接口与数据范围由律所管理员统一管控，防止越权访问；对外部公开 AI 工具的使用风险进行引导与隔离，将 AI 使用收敛至律所统一管控的 WorkBuddy 平台。</p></div>
+    <div class="card reveal"><h3><span class="ic">模</span>模型与内容安全</h3><p>智能体输出经过内容安全过滤，涉及法律意见的内容明确标注“AI 辅助生成，需律师复核”；知识引用标注出处，核心密级数据不进入模型上下文。</p></div>
+    <div class="card reveal"><h3><span class="ic">规</span>合规保障</h3><p>方案设计符合《律师法》执业保密义务、《数据安全法》《个人信息保护法》等法律法规要求，支持客户沟通记录合规留存，满足行业监管与内部审计要求；平台具备相应的安全合规资质，部署与等保要求可在实施阶段专项确认。</p></div>
+    <div class="card reveal"><h3><span class="ic">控</span>集中管控</h3><p>通过 WorkBuddy 企业版后台统一管理团队成员、智能体技能与业务系统访问权限，支持按部门、按人员下发使用策略与权限隔离，保障核心数据安全与资产沉淀。</p></div>
+    <div class="card reveal"><h3><span class="ic">审</span>审计与追溯</h3><p>全平台操作日志集中留存，关键流程、智能体调用、知识访问均可审计追溯，为律所风险管理与质量控制提供支撑。</p></div>
+  
+    <div class="card reveal img-card"><img src="illus-security.png" alt="数据安全与合规审计"></div>
+  </div>
+
+  <div class="alert"><b>数据安全红线</b>：客户身份信息、案件材料等核心密级数据，不进入任何智能体知识挂载范围、不进入模型训练与外部传输环节；演示与试点阶段全程使用公开或脱敏资料。</div>
+
+  <div class="sec"><h4>（一）实施路径</h4><span>第一期打通基础模式 → 第二期深化流程拉通 → 第三期数据治理与资产化</span></div>
+  <div class="card reveal" style="margin-bottom:14px;"><p>本项目建议分三个阶段推进，每阶段明确关键交付物与验收标志：</p></div>
+  <table>
+    <tr><th>阶段</th><th>目标</th><th>主要内容</th></tr>
+    <tr><td><b>第一期：打通基础模式</b></td><td>跑通基础业务路线</td><td>OA 现有核心功能迁移至企业微信办理，完成 SSO 与消息集成；结合首批智能体跑通“发起—调度—回流—沉淀”基础模式，重点解决智能体输出结果的质量问题；完成松果网盘向乐享的迁移</td></tr>
+    <tr><td><b>第二期：深化流程拉通</b></td><td>全业务流程智能化</td><td>在第一期基础上逐一攻克流程难点，评估并实现立案、利冲审查、用印、报销等全业务流程的智能化拉通；适配团队化改造后的约 80 个业务团队的审批流转</td></tr>
+    <tr><td><b>第三期：数据治理与资产化</b></td><td>数据资产化与全面转型</td><td>开展专业的数据治理与盘点，推动对外业务标准化与质量提升，形成律所核心数据资产，支撑全国化扩张与行业标杆建设，完成全面数字化转型</td></tr>
+  </table>
+  <p class="note"><b>时间节奏建议</b>：2026 年内于合伙人会议完成方案审议并确定合作主体，2027 年初完成签约并启动第一期实施。</p>
+
+  <div class="sec"><h4>（二）验收标准</h4></div>
+  <table>
+    <tr><th>验收维度</th><th>验收内容</th><th>验收方式</th></tr>
+    <tr><td><b>功能验收</b></td><td>各系统功能与集成能力按建设内容逐项核对</td><td>功能演示与测试用例核验</td></tr>
+    <tr><td><b>集成验收</b></td><td>SSO、消息推送、智能体调用链路端到端贯通</td><td>端到端场景联调测试</td></tr>
+    <tr><td><b>安全验收</b></td><td>权限管控、离职关停、审计日志、数据分级生效</td><td>专项安全测试与抽查</td></tr>
+    <tr><td><b>运营验收</b></td><td>培训完成率、活跃使用率、智能体调用量</td><td>上线后 1 个月运营数据复盘</td></tr>
+  </table>
+
+  <div class="sec"><h4>（三）保障措施</h4></div>
+  <div class="grid g4">
+    <div class="card reveal"><h3><span class="ic">组</span>组织保障<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="4.5" rx="1"/><rect x="3" y="16.5" width="6" height="4.5" rx="1"/><rect x="15" y="16.5" width="6" height="4.5" rx="1"/><path d="M12 7.5V12"/><path d="M6 16.5V12h12v4.5"/></svg></span></h3><p>建议律所成立由分管合伙人牵头的数字化项目小组，各专业部门指定对接人，确保业务需求准确传导。</p></div>
+    <div class="card reveal"><h3><span class="ic">制</span>制度保障<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V2h6v2"/><path d="M9 10h6M9 14h6"/></svg></span></h3><p>配套制定知识库管理制度、智能体使用规范、数据安全管理办法，让平台“用起来、管得住”。</p></div>
+    <div class="card reveal"><h3><span class="ic">运</span>运营保障<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21v-7"/><path d="M11 21V9"/><path d="M16 21v-4"/><path d="M21 21V5"/></svg></span></h3><p>通过场景化培训、标杆部门先行、使用数据复盘等方式持续运营，确保从“上线”走向“用好”。</p></div>
+    <div class="card reveal"><h3><span class="ic">服</span>服务保障<span style="margin-left:auto;flex:none;display:inline-flex;opacity:.85;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052D9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="4" height="6" rx="2"/><rect x="18" y="13" width="4" height="6" rx="2"/><path d="M20 19a3 3 0 0 1-3 2h-3"/></svg></span></h3><p>平台方提供实施部署、管理员培训、智能体共建辅导与持续技术支持，与律所共同推进智慧办公体系持续演进。</p></div>
+  </div>
+</section>
+
+
+
+</main>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('#tabs .tab-btn');
+  var sheets = document.querySelectorAll('main .sheet');
+  var pg = document.getElementById('pg');
+  var cur = 0;
+  function show(i){
+    if(i < 0) i = 0;
+    if(i >= tabs.length) i = tabs.length - 1;
+    cur = i;
+    tabs.forEach(function(t, k){ t.classList.toggle('active', k === i); });
+    sheets.forEach(function(s, k){ s.classList.toggle('active', k === i); });
+    pg.textContent = (i + 1) + ' / ' + tabs.length;
+    document.querySelector('main').scrollTop = 0;
+  }
+  tabs.forEach(function(t, k){ t.addEventListener('click', function(){ show(k); }); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'ArrowLeft') show(cur - 1);
+    if(e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+
+// ===== 入场渐显（同父元素内交错）+ 数字滚动 =====
+(function(){
+  var seen = new Map();
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var p = el.parentElement; var i = seen.get(p) || 0; seen.set(p, i + 1);
+    el.style.transitionDelay = Math.min(i * 0.07, 0.4) + 's';
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.06});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  document.querySelectorAll('.stat .v').forEach(function(el){
+    var m = el.textContent.trim().match(/^(\d+)([\s\S]*)$/);
+    if(!m) return;
+    var target = parseInt(m[1], 10), suffix = m[2];
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return; io2.unobserve(el);
+        var t0 = null;
+        function tick(ts){
+          if(!t0) t0 = ts;
+          var pr = Math.min((ts - t0) / 900, 1);
+          el.textContent = Math.round(target * (pr * (2 - pr))) + suffix;
+          if(pr < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }, {threshold: 0.4});
+    io2.observe(el);
+  });
+})();
+
+
+</script>
+
+<div class="mmask" id="mmask" onclick="if(event.target===this)closeMode()"><div class="mbox"><button class="mclose" onclick="closeMode()">关闭 ✕</button><div id="mbox-body"></div></div></div>
+<div class="dmask" id="dmask" onclick="if(event.target===this)closeDemo()"><div class="dbox"><button class="dclose" onclick="closeDemo()">关闭 ✕</button><iframe id="dframe" src=""></iframe></div></div>
+<div id="mode-tpl-m1" style="display:none"><h3>模式一：员工直接使用 WorkBuddy（一个入口完成高频操作）</h3><div class="card reveal">
+    <p>员工无需记忆各系统入口与操作路径，通过 WorkBuddy 智能工作台即可完成日常高频操作：</p>
+    <ul>
+      <li><b>会议类</b>：一句话发起会议预约，自动查询参会人闲忙、预订腾讯会议、同步企业微信日历并发送通知；会后自动获取转写记录并生成纪要。</li>
+      <li><b>流程类</b>：对话式发起 OA 流程（如“帮我发起一份用章申请”），自动填充表单要素；查询个人待办、审批进度。</li>
+      <li><b>知识类</b>：直接提问获取乐享知识库中的文书模板、办案指引；对新知识一键沉淀入库。</li>
+      <li><b>沟通类</b>：通过企业微信向指定同事、部门群发送通知，查询未读消息与待回事项。</li>
+    </ul>
+    <p>对律师而言，日常工作入口由此收敛为一个：打开 WorkBuddy，说出要办的事，由智能中枢判断该调用哪个系统、按什么顺序调用、返回什么结果。系统学习成本与切换损耗大幅降低，智能化能力真正下沉到一线执业场景。</p>
+  </div></div>
+<div id="mode-tpl-m2" style="display:none"><h3>模式二：人通过企业微信调用系统</h3><div class="card reveal"><p>员工无需离开企业微信：在企业微信中以消息、对话方式提出需求，例如“帮我预约明天下午三点的案件研讨会并通知参会人”“查一下本周待我审批的流程”，企业微信经 WorkBuddy 智能中枢调度各业务系统完成跨系统操作，结果回流企业微信，员工在熟悉的沟通界面内即可办结事项。</p></div></div>
+<div id="mode-tpl-m3" style="display:none"><h3>模式三：人通过智能体应用调用系统（业务提需求、律所自主配、平台保安全）</h3><div class="card reveal" style="margin-bottom:14px;"><p>智能体应用基于 WorkBuddy 低门槛创建；创建完成后员工直接使用智能体，由智能体按预置权限直接调用各系统接口。律所可按业务域逐步建设专属智能体矩阵：</p></div>
+  <table>
+    <tr><th>智能体</th><th>调用的系统能力</th><th>典型任务</th></tr>
+    <tr><td><b>会议助手智能体</b></td><td>腾讯会议 + 企业微信 + 乐享</td><td>预约会议、发送通知、生成纪要、沉淀入库、督办提醒</td></tr>
+    <tr><td><b>审批助手智能体</b></td><td>OA + 企业微信</td><td>辅助填报、合规预审、风险提示、催办提醒</td></tr>
+    <tr><td><b>知识问答智能体</b></td><td>乐享 + 企业微信</td><td>法律法规与内部知识问答、文书模板推荐</td></tr>
+    <tr><td><b>文书助手智能体</b></td><td>乐享</td><td>合同审查、文书起草、格式校验</td></tr>
+    <tr><td><b>行政服务智能体</b></td><td>OA + 企业微信</td><td>报销指引、考勤查询、IT 报修</td></tr>
+  </table>
+  <p class="note">智能体的构建遵循“业务提需求、律所自主配、平台保安全”的原则：由各专业部门提出场景需求，律所数字化运营人员基于 WorkBuddy 可视化配置，平台方提供技术支持与培训，逐步形成律所自主演进的智能体生态。智能体建设采用四步方法：场景梳理（明确业务痛点与输入输出）→ 搭建配置（提示词、知识挂载、工具授权）→ 试运行（小范围试用与效果评估）→ 推广运营（全所发布、使用培训、持续优化）。</p></div>
+<div id="mode-tpl-m4" style="display:none"><h3>模式四：智能体嵌入业务流程（审批助手示例）</h3><div class="flow reveal">
+    <div class="step"><div class="t">① 发起申请</div><div class="d">律师在企业微信移动端发起 OA 案件立项申请，填写当事人、对方当事人等要素</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">② 自动调用</div><div class="d">流程进入利益冲突审查节点时，OA 系统自动调用审批助手智能体</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">③ 智能比对</div><div class="d">检索律所历史案件与顾问单位库，进行利益冲突初步比对，生成风险提示与审查建议</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">④ 推送审批</div><div class="d">审查结果随流程单一并推送至审批人的企业微信，审批人参考智能体建议完成审批</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="t">⑤ 留痕审计</div><div class="d">全流程记录留痕，可追溯、可审计</div></div>
+  </div>
+  <div class="card reveal"><p>通过该模式，AI 能力不再是游离于业务之外的独立工具，而是嵌入流程节点的“数字审查员”，在不改变现有审批权责的前提下显著提升流程质量与效率。智能体在流程中只提供建议、不代替决策，最终审批权与责任仍由审批人承担，符合律师行业执业规范要求。</p></div></div>
+<script>
+function openMode(id){ var t=document.getElementById('mode-tpl-'+id); if(!t) return; var mb=document.getElementById('mbox-body'); mb.innerHTML=t.innerHTML; mb.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); el.style.transitionDelay='0s'; }); document.getElementById('mmask').classList.add('on'); }
+function openDemo(src, localPath){ var h=location.hostname||''; var local=(location.protocol==='file:'||h===''||h==='localhost'||h==='127.0.0.1'||h==='[::1]'); var url=local?(localPath||src):src; document.getElementById('dframe').src=url; document.getElementById('dmask').classList.add('on'); }
+function closeDemo(){ document.getElementById('dmask').classList.remove('on'); document.getElementById('dframe').src=''; }
+function closeMode(){ document.getElementById('mmask').classList.remove('on'); }
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMode(); });
+</script>
+</body>
+</html>
