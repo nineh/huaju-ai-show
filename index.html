@@ -2726,24 +2726,21 @@ function openDemoModal(vendor) {
   } else if (vendor === 'ali') {
     title.textContent = '阿里（钉钉＋千问办公）汇报方案与交互 Demo';
     body.innerHTML = `
-      <p style="margin-top:0;font-size:15px;color:var(--ink-2);">点击下方链接直接打开钉钉千问汇报版与真实交互场景演示页面（仓库内相对路径已自动匹配，拷出展示时保持目录结构即可离线直开）：</p>
+      <p style="margin-top:0;font-size:14.5px;color:var(--ink-2);">点击下方直接打开钉钉千问汇报版（内置 15 个场景直达跳转）或完整五大场景交互演示页面：</p>
       <div style="display:grid;gap:10px;">
-        <a class="btn btn-primary" style="justify-content:flex-start;" href="./demos/ali-report.html" target="_blank">🌐 1. 钉钉千问办公业务解决方案 · 汇报版（仓库相对路径）</a>
-        <a class="btn btn-outline" style="justify-content:flex-start;" href="./demos/ali-demo.html" target="_blank">⚡ 2. 千问办公场景交互演示（huaju-demo.html）</a>
-        <a class="btn btn-ghost" style="justify-content:flex-start;" href="file:///Users/hanyu/Downloads/%E5%8D%8E%E7%82%AC261121%E6%B1%87%E6%8A%A5%E6%96%B9%E6%A1%88%202/%E5%8D%8E%E7%82%AC%E5%BE%8B%E6%89%80-%E9%92%89%E9%92%89%E5%8D%83%E9%97%AE%E5%8A%9E%E5%85%AC%E4%B8%9A%E5%8A%A1%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88_%E6%B1%87%E6%8A%A5%E7%89%88%E3%80%8C261121%E7%89%88%E3%80%8D.html" target="_blank">📂 本机 Downloads 路径备用打开</a>
+        <a class="btn btn-primary" style="justify-content:flex-start;" href="./demos/ali-report.html" target="_blank">🌐 1. 钉钉千问办公业务解决方案 · 汇报版（15项场景已互通）</a>
+        <a class="btn btn-outline" style="justify-content:flex-start;" href="./demos/ali-demo.html" target="_blank">⚡ 2. 钉钉千问五大业务场景 · 完整交互演示 Demo</a>
+        <button class="btn btn-ghost" style="justify-content:flex-start;" onclick="closeDemoModal();openAttachment(5,'p_ali')">📋 查看阿里钉钉千问 15 项产品清单（附件5）</button>
       </div>`;
   } else {
     title.textContent = '腾讯 WorkBuddy 智慧办公升级方案与场景演示';
     body.innerHTML = `
-      <p style="margin-top:0;font-size:15px;color:var(--ink-2);">支持打开仓库内 V40 方案以及本机最新 V41 与 3 项场景交互页面：</p>
+      <p style="margin-top:0;font-size:14.5px;color:var(--ink-2);">已集成最新 <strong>V41 独立图文展示包</strong> 与两项全流程交互仿真 Demo（支持在线直接点开）：</p>
       <div style="display:grid;gap:10px;">
-        <a class="btn btn-primary" style="justify-content:flex-start;" href="./demos/tx-v40.html" target="_blank">🌐 1. 腾讯 WorkBuddy 升级方案 V40（仓库内直开）</a>
-        <a class="btn btn-outline" style="justify-content:flex-start;" href="file:///Users/hanyu/Downloads/%E9%98%BF%E9%87%8C%E5%8D%83%E9%97%AE%E9%92%89%E9%92%89%E5%8D%8E%E7%82%AC%E5%BE%8B%E6%89%80%E6%96%B9%E6%A1%88-%E7%8B%AC%E7%AB%8B%E5%B1%95%E7%A4%BA%E5%8C%85_20261203/%E5%8D%8E%E7%82%AC%E5%BE%8B%E6%89%80%E6%99%BA%E6%85%A7%E5%8A%9E%E5%85%AC%E5%8D%87%E7%BA%A7%E6%96%B9%E6%A1%88-%E7%BD%91%E9%A1%B5%E7%89%88_V41.html" target="_blank">📂 2. 智慧办公升级方案 V41（本机路径）</a>
-        <a class="btn btn-outline" style="justify-content:flex-start;" href="file:///Users/hanyu/Downloads/%E4%B9%90%E4%BA%AB%E7%9F%A5%E8%AF%86%E5%BA%93vs%E4%BC%A0%E7%BB%9F%E4%BA%91%E7%9B%98-%E5%AF%B9%E6%AF%94%E8%AF%B4%E6%98%8E.html" target="_blank">📂 3. 乐享知识库 vs 传统云盘对比说明</a>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a class="btn btn-ghost" href="file:///Users/hanyu/Downloads/%E9%98%BF%E9%87%8C%E5%8D%83%E9%97%AE%E9%92%89%E9%92%89%E5%8D%8E%E7%82%AC%E5%BE%8B%E6%89%80%E6%96%B9%E6%A1%88-%E7%8B%AC%E7%AB%8B%E5%B1%95%E7%A4%BA%E5%8C%85_20261203/%E6%99%BA%E6%85%A7%E5%BE%8B%E6%89%80%E6%96%B9%E6%A1%88-%E5%9C%BA%E6%99%AF%E4%B8%80.html" target="_blank">场景一</a>
-          <a class="btn btn-ghost" href="file:///Users/hanyu/Downloads/%E9%98%BF%E9%87%8C%E5%8D%83%E9%97%AE%E9%92%89%E9%92%89%E5%8D%8E%E7%82%AC%E5%BE%8B%E6%89%80%E6%96%B9%E6%A1%88-%E7%8B%AC%E7%AB%8B%E5%B1%95%E7%A4%BA%E5%8C%85_20261203/%E6%99%BA%E6%85%A7%E5%BE%8B%E6%89%80%E6%96%B9%E6%A1%88-%E5%9C%BA%E6%99%AF%E4%BA%8Cv2.html" target="_blank">场景二 v2</a>
-        </div>
+        <a class="btn btn-primary" style="justify-content:flex-start;" href="./vendor-plans/tencent/workbuddy-v41/华炬律所智慧办公升级方案-网页版_V41.html" target="_blank">🌐 1. 腾讯 WorkBuddy 智慧办公升级方案 · V41 完整图文版（推荐）</a>
+        <a class="btn btn-outline" style="justify-content:flex-start;" href="./vendor-plans/tencent/workbuddy-v41/智慧律所方案-场景一.html" target="_blank">⚡ 2. 交互演示 · 场景一：立案智能审批与 OA 深度融合</a>
+        <a class="btn btn-outline" style="justify-content:flex-start;" href="./vendor-plans/tencent/workbuddy-v41/智慧律所方案-场景二v2.html" target="_blank">⚡ 3. 仿真演示 · 场景二 v2：律师函起草与函件报审闭环</a>
+        <a class="btn btn-ghost" style="justify-content:flex-start;" href="./demos/tx-v40.html" target="_blank">📄 4. 腾讯 WorkBuddy 升级方案 V40（历史对照版）</a>
       </div>`;
   }
   document.getElementById('demoModal').classList.add('open');

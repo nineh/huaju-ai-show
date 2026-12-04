@@ -638,7 +638,7 @@
   <div class="card reveal"><p>通过该模式，AI 能力不再是游离于业务之外的独立工具，而是嵌入流程节点的“数字审查员”，在不改变现有审批权责的前提下显著提升流程质量与效率。智能体在流程中只提供建议、不代替决策，最终审批权与责任仍由审批人承担，符合律师行业执业规范要求。</p></div></div>
 <script>
 function openMode(id){ var t=document.getElementById('mode-tpl-'+id); if(!t) return; var mb=document.getElementById('mbox-body'); mb.innerHTML=t.innerHTML; mb.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); el.style.transitionDelay='0s'; }); document.getElementById('mmask').classList.add('on'); }
-function openDemo(src, localPath){ var h=location.hostname||''; var local=(location.protocol==='file:'||h===''||h==='localhost'||h==='127.0.0.1'||h==='[::1]'); var url=local?(localPath||src):src; document.getElementById('dframe').src=url; document.getElementById('dmask').classList.add('on'); }
+function openDemo(src, localPath){ var url=localPath||src; document.getElementById('dframe').src=url; document.getElementById('dmask').classList.add('on'); }
 function closeDemo(){ document.getElementById('dmask').classList.remove('on'); document.getElementById('dframe').src=''; }
 function closeMode(){ document.getElementById('mmask').classList.remove('on'); }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeMode(); });
