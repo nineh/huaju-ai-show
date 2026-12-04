@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>华炬律师事务所 · AI智能化建设方案汇报版（2026年12月）</title>
 <style>
 :root {
@@ -45,7 +45,7 @@ body.present-mode {
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -54,7 +54,9 @@ body {
   color: var(--ink);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
   font-variant-numeric: tabular-nums;
+  overflow-x: clip;
 }
 
 /* Sidebar Navigation */
@@ -1543,12 +1545,28 @@ tr.row-hl-green td { background: var(--green-soft) !important; font-weight: 700;
 
 /* Mobile & Narrow Screen Responsive */
 .mobile-menu-btn { display: none; }
+.tb-mob-brand { display: none; }
+.btn-txt-short { display: none; }
+.mob-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 8, 12, 0.48);
+  backdrop-filter: blur(2px);
+  z-index: 35;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s ease;
+}
+.mob-backdrop.open { opacity: 1; pointer-events: auto; }
+.tbl-wrap { -webkit-overflow-scrolling: touch; }
+.drawer-tabs { -webkit-overflow-scrolling: touch; }
+
 @media (max-width: 1024px) {
   :root { --sidebar-w: 0px; }
-  .sidebar { width: 272px; transform: translateX(-100%); }
+  .sidebar { width: 280px; max-width: 84vw; transform: translateX(-100%); z-index: 45; }
   .sidebar.mob-open { transform: translateX(0); box-shadow: var(--shadow-lg); }
   .mobile-menu-btn { display: inline-flex; }
-  .kpi-grid, .goal-nav, .shield-grid { grid-template-columns: repeat(2, 1fr); }
+  .kpi-grid, .goal-nav, .shield-grid, .grid-4 { grid-template-columns: repeat(2, 1fr); }
   .grid-3, .calc-controls, .mgmt-bento-top, .risk-grid { grid-template-columns: 1fr; }
   .grid-2, .att-grid, .mgmt-bento-bot, .biz-hub, .asset-dual { grid-template-columns: 1fr; }
   .asset-tier { grid-template-columns: 1fr; }
@@ -1558,6 +1576,165 @@ tr.row-hl-green td { background: var(--green-soft) !important; font-weight: 700;
   .hero { padding: 30px 24px; }
   .container { padding: 20px 16px 60px; }
   .bar-row { grid-template-columns: 130px 1fr 110px; }
+}
+
+@media (max-width: 768px) {
+  :root { --base-size: 15.5px; }
+  .topbar {
+    padding: 10px 14px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    gap: 8px;
+  }
+  .tb-dot, .tb-title, #btnPresent { display: none !important; }
+  .tb-left { gap: 8px; flex: 1; min-width: 0; }
+  .tb-mob-brand {
+    display: inline-block;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--crimson-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tb-actions { gap: 6px; }
+  .topbar .btn {
+    padding: 7px 11px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+  .btn-txt-long { display: none; }
+  .btn-txt-short { display: inline; }
+
+  .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .sec-title { font-size: 22px; }
+  .sub-title { font-size: 17.5px; margin: 20px 0 12px; }
+  .att-pill { white-space: normal; line-height: 1.35; font-size: 12.5px; padding: 4px 10px; }
+
+  .drawer { width: 100vw; }
+  .drawer-header {
+    padding: 12px 14px;
+    padding-top: max(12px, env(safe-area-inset-top));
+    gap: 10px;
+  }
+  .drawer-title { font-size: 17px; line-height: 1.3; }
+  .drawer-close { padding: 7px 12px; font-size: 13px; }
+  .drawer-tabs { padding: 8px 12px; }
+  .drawer-body { padding: 14px 14px calc(36px + env(safe-area-inset-bottom)); }
+  .filter-bar { padding: 10px 12px; gap: 8px; }
+  .search-input { min-width: 0; width: 100%; font-size: 14px; }
+
+  .modal-overlay { padding: 10px; }
+  .modal-box { max-height: 90vh; display: flex; flex-direction: column; border-radius: 14px; }
+  .modal-hd { padding: 13px 16px; }
+  .modal-hd h3 { font-size: 15.5px !important; line-height: 1.35; }
+  .modal-bd { padding: 14px; overflow-y: auto; }
+  .modal-bd .btn { white-space: normal; text-align: left; line-height: 1.4; padding: 10px 12px; font-size: 13.5px; }
+}
+
+@media (max-width: 640px) {
+  .container { padding: 14px 12px calc(48px + env(safe-area-inset-bottom)); }
+  .sec { margin-bottom: 34px; }
+
+  /* Hero compact & crisp for iPhone Air */
+  .hero { padding: 22px 16px 20px; border-radius: 16px; margin-bottom: 26px; }
+  .hero-badge {
+    border-radius: 10px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    padding: 6px 11px;
+    margin-bottom: 14px;
+  }
+  .hero-title { font-size: 25px; line-height: 1.26; letter-spacing: 0.3px; margin-bottom: 10px; }
+  .hero-sub { font-size: 14.5px; line-height: 1.6; margin-bottom: 18px; }
+  .hero-goals-head { margin-bottom: 12px; gap: 6px; }
+  .hero-goals-title { font-size: 14px; }
+  .kpi-grid { grid-template-columns: 1fr; gap: 10px; }
+  .kpi-card { padding: 14px 15px; border-radius: 12px; }
+  .kpi-lbl { font-size: 17px; margin-bottom: 5px; }
+  .kpi-desc { font-size: 13px; }
+  .hero-cta-row { flex-direction: column; gap: 10px; margin-top: 18px; }
+  .hero-btn-main, .hero-btn-sec {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  /* Section 2 mobile ergonomics */
+  .goal-nav { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 18px; }
+  .goal-nav-item { padding: 10px 10px; gap: 8px; border-radius: 10px; }
+  .goal-nav-num { width: 28px; height: 28px; font-size: 11.5px; border-radius: 7px; }
+  .goal-nav-txt strong { font-size: 13px; }
+  .goal-nav-txt span { font-size: 11px; }
+
+  .strategy-formula { padding: 12px 13px; gap: 7px; }
+  .sf-chip { font-size: 12.5px; padding: 5px 10px; }
+  .sf-op { font-size: 13px; }
+  .sf-result { width: 100%; font-size: 12.5px; line-height: 1.45; padding: 7px 11px; }
+
+  .asset-badge-col { padding: 14px 15px; }
+  .asset-name { font-size: 19px; }
+  .asset-body-col, .asset-how-col { padding: 14px 15px; }
+  .asset-chip { font-size: 12.5px; padding: 5px 10px; }
+  .asset-connector { font-size: 11px; }
+  .asset-connector::before, .asset-connector::after { width: 28px; }
+
+  .mgmt-spotlight { padding: 16px 14px; border-radius: 14px; }
+  .mgmt-sp-title { font-size: 17px; }
+  .flow-track { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .flow-node { padding: 9px 10px; font-size: 12.5px; }
+  .flow-node strong { font-size: 13px; }
+  .flow-node small { font-size: 11.5px; }
+  .closed-loop-bar { padding: 10px 12px; gap: 6px; font-size: 12.5px; }
+  .cl-pill { font-size: 11.8px; padding: 3px 9px; }
+  .mgmt-card { padding: 15px 15px; }
+
+  .biz-hub { padding: 18px 15px; gap: 14px; border-radius: 14px; }
+  .biz-hub h4 { font-size: 22px; }
+  .biz-hub p { font-size: 14px; }
+  .biz-cap-grid { gap: 8px; }
+  .biz-cap { padding: 10px 11px; }
+  .biz-cap strong { font-size: 13.5px; }
+  .biz-cap span { font-size: 11.5px; }
+  .biz-pillar { padding: 16px 15px; }
+
+  .shield-banner { padding: 16px 14px; border-radius: 14px; }
+  .shield-title { font-size: 16.5px; }
+  .shield-grid, .grid-4 { grid-template-columns: 1fr; gap: 10px; }
+
+  /* Cards, Calculator & Charts on Phone */
+  .card, .vendor-card { padding: 16px 15px; border-radius: 13px; }
+  .vendor-ctas .btn { white-space: normal; text-align: center; line-height: 1.4; font-size: 13.5px; }
+  .calc-panel { padding: 16px 13px; border-radius: 14px; }
+  .bar-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 10px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+  .bar-lbl { grid-column: 1; grid-row: 1; font-size: 13.5px; }
+  .bar-num { grid-column: 2; grid-row: 1; font-size: 14.5px; }
+  .bar-track { grid-column: 1 / -1; grid-row: 2; height: 22px; }
+  .bar-fill { font-size: 11px; padding-left: 8px; }
+
+  /* Tables & Attachments */
+  table { font-size: 13.5px; }
+  th, td { padding: 9px 10px; }
+  .att-card { padding: 14px 14px; gap: 11px; }
+  .att-card-num { width: 40px; height: 40px; font-size: 14px; border-radius: 10px; }
+  .att-card-title { font-size: 14.5px; }
+  .att-card-desc { font-size: 12.5px; }
 }
 </style>
 </head>
@@ -1593,18 +1770,21 @@ tr.row-hl-green td { background: var(--green-soft) !important; font-weight: 700;
   </div>
 </aside>
 
+<div class="mob-backdrop" id="mobBackdrop" onclick="closeMobNav()"></div>
+
 <!-- MAIN CONTENT -->
 <div class="main">
   <header class="topbar">
     <div class="tb-left">
       <button class="btn btn-ghost mobile-menu-btn" onclick="toggleMobNav()">☰ 目录</button>
+      <span class="tb-mob-brand">华炬数智新基建</span>
       <span class="tb-dot"></span>
-      <span>华炬律所数智新基建 · 主任办公会 / 常委会 / 合伙人会议汇报展示版</span>
+      <span class="tb-title">华炬律所数智新基建 · 主任办公会 / 常委会 / 合伙人会议汇报展示版</span>
     </div>
     <div class="tb-actions">
-      <button class="btn btn-outline" onclick="openAttachment(1)">📎 7大附件总览</button>
+      <button class="btn btn-outline" onclick="openAttachment(1)">📎 <span class="btn-txt-long">7大附件总览</span><span class="btn-txt-short">7大附件</span></button>
       <button class="btn btn-ghost" id="btnPresent" onclick="togglePresentMode()">🖥️ 大屏演播模式</button>
-      <a class="btn btn-primary" href="#sec5">💰 动态算账</a>
+      <a class="btn btn-primary" href="#sec5">💰 <span class="btn-txt-long">动态算账</span><span class="btn-txt-short">算账</span></a>
     </div>
   </header>
 
@@ -2757,8 +2937,14 @@ function togglePresentMode() {
   const on = document.body.classList.contains('present-mode');
   document.getElementById('btnPresent').textContent = on ? '📖 退出大屏演播' : '🖥️ 大屏演播模式';
 }
-function toggleMobNav() { document.getElementById('sidebar').classList.toggle('mob-open'); }
-function closeMobNav() { document.getElementById('sidebar').classList.remove('mob-open'); }
+function toggleMobNav() {
+  const open = document.getElementById('sidebar').classList.toggle('mob-open');
+  document.getElementById('mobBackdrop').classList.toggle('open', open);
+}
+function closeMobNav() {
+  document.getElementById('sidebar').classList.remove('mob-open');
+  document.getElementById('mobBackdrop').classList.remove('open');
+}
 
 const sections = ['hero','sec1','sec2','sec3','sec4','sec5','sec6'].map(id => document.getElementById(id));
 window.addEventListener('scroll', () => {
