@@ -360,11 +360,19 @@ main {
 }
 .chapter__sum { margin: 0; font-size: 14.5px; color: var(--muted); }
 
+.v-block {
+  margin-bottom: 24px;
+}
+.v-block__cap {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
 .v-strip {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 12px;
 }
 .v-box {
   padding: 13px 15px;
@@ -454,14 +462,57 @@ body[data-vfocus="tx"] .v-box:not([data-v="tx"]) {
 .qa-item__body strong { color: var(--ink); }
 body.is-compact .qa-item__body { display: none; }
 
-/* Extra Blocks */
-.sec-matrix, .pilot-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
-.sec-box { padding: 14px 16px; border-radius: var(--r-md); border: 1px solid var(--line-strong); background: var(--surface); }
-.sec-box--red { background: var(--crimson-soft); border-color: var(--crimson-border); }
-.sec-box--amber { background: var(--brass-soft); border-color: var(--brass-border); }
-.sec-box--green { background: var(--green-soft); border-color: var(--green-border); }
-.sec-box__hd { display: flex; align-items: center; gap: 8px; font-size: 14.5px; margin-bottom: 6px; color: var(--ink); }
-.sec-box p { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+/* Extra Sub-Panels (Clearly Separated From Vendor Strip Above) */
+.sub-panel {
+  margin: 26px 0 24px;
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+}
+.sub-panel__hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 14px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--line-strong);
+}
+.sub-panel__title {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sub-panel__note {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.sec-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sec-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px 18px;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--line-strong);
+}
+@media (min-width: 720px) {
+  .sec-row { grid-template-columns: 200px 1fr; }
+}
+.sec-row--red { background: var(--crimson-soft); border-color: var(--crimson-border); }
+.sec-row--amber { background: var(--brass-soft); border-color: var(--brass-border); }
+.sec-row--green { background: var(--green-soft); border-color: var(--green-border); }
+.sec-row__tag { display: flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--ink); white-space: nowrap; }
+.sec-row__desc { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.6; }
+.pilot-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
 .dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 .dot--red { background: var(--crimson); }
 .dot--amber { background: var(--brass); }
@@ -639,18 +690,21 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">一期先保新增规范与旧 OA 静态导入，二期按专业线清洗存量；依托三家不同知识底座构建“个人沙箱—团队库—所级认证库”防污染体系，并用署名与技能市场激励经验沉淀。</p>
           </div>
           
-        <div class="v-strip" aria-label="数据与知识沉淀三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>飞书知识库 ＋ 300 万篇豆包全域知识问答 ＋ 100 万词条飞书词典（AI 推荐专家/文档）＋ 30TB 企业云盘（单文件 100GB）</strong>；配合<strong>妙搭无代码 & OpenClaw</strong> 承载所内技能市场，历史案卷可直接静态导入。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>15TB 企业存储 ＋ 1GB PDF 拆分合并转换 ＋ 180 天编辑历史 ＋ 离职文档自动转交 ＋ 知识中心条款级切分（客户库与律所库分设）</strong>；千问企业版支持封装<strong>技能与专家套件</strong>。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>腾讯乐享 SaaS 商业版（500 人包年，栏目化权限管理）</strong>＋ 实施服务第 4/5 工作包（技能与智能体发布、知识迁移）；无原生大云盘与在线协同文档，仍依赖外部旧云盘。</p>
+        <div class="v-block" aria-label="数据与知识沉淀三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>飞书知识库 ＋ 300 万篇豆包全域知识问答 ＋ 100 万词条飞书词典（AI 推荐专家/文档）＋ 30TB 企业云盘（单文件 100GB）</strong>；配合<strong>妙搭无代码 & OpenClaw</strong> 承载所内技能市场，历史案卷可直接静态导入。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>15TB 企业存储 ＋ 1GB PDF 拆分合并转换 ＋ 180 天编辑历史 ＋ 离职文档自动转交 ＋ 知识中心条款级切分（客户库与律所库分设）</strong>；千问企业版支持封装<strong>技能与专家套件</strong>。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>腾讯乐享 SaaS 商业版（500 人包年，栏目化权限管理）</strong>＋ 实施服务第 4/5 工作包（技能与智能体发布、知识迁移）；无原生大云盘与在线协同文档，仍依赖外部旧云盘。</p>
+            </div>
           </div>
         </div>
           
@@ -713,33 +767,42 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">实行案件“红/黄/绿”三色分级管控，绝密不上云；并如实对照三家方案的安全能力差距——字节原生最全、阿里标准版明确不含高阶 DLP 与三色密级标签、腾讯仍依赖旧 OA 等保。</p>
           </div>
           
-        <div class="v-strip" aria-label="数据安全与保密三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>原生安全配置最完整</strong>：含 <strong>37 项安全管控、9 项合规审计、组织/透明高级水印、自主密钥、行为与内容审计、敏感词大模型拒答</strong>，可支撑置换原每年 10 万元独立 OA 等保支出。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p>标准版含<strong>文件护盾、防导出转发、保密群防截屏水印、全局明水印、3 年操作日志、扫码安全打印与 Linux 信创授权</strong>；<strong>特别提示：清单明确不含 IP 围栏、全局暗水印、全局防录防截、敏感词拦截、DLP 规则与三色密级标签</strong>，涉密业务需确认高阶版增购费。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p>依托企业微信与乐享角色权限，但因沿用旧 OA，仍需每年留存 <strong>10 万元独立 OA 等保＋10 万元服务器</strong>，且招标阶段须书面补充“数据不用于训练”及完整审计承诺。</p>
+        <div class="v-block" aria-label="数据安全与保密三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>原生安全配置最完整</strong>：含 <strong>37 项安全管控、9 项合规审计、组织/透明高级水印、自主密钥、行为与内容审计、敏感词大模型拒答</strong>，可支撑置换原每年 10 万元独立 OA 等保支出。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p>标准版含<strong>文件护盾、防导出转发、保密群防截屏水印、全局明水印、3 年操作日志、扫码安全打印与 Linux 信创授权</strong>；<strong>特别提示：清单明确不含 IP 围栏、全局暗水印、全局防录防截、敏感词拦截、DLP 规则与三色密级标签</strong>，涉密业务需确认高阶版增购费。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p>依托企业微信与乐享角色权限，但因沿用旧 OA，仍需每年留存 <strong>10 万元独立 OA 等保＋10 万元服务器</strong>，且招标阶段须书面补充“数据不用于训练”及完整审计承诺。</p>
+            </div>
           </div>
         </div>
           
-    <div class="sec-matrix" aria-label="案件密级红黄绿三色分级管控">
-      <div class="sec-box sec-box--red">
-        <div class="sec-box__hd"><span class="dot dot--red"></span><strong>红标 · 严禁上云 AI</strong></div>
-        <p>国家秘密、核心商业机密、客户合同明文禁止第三方/云端 AI 处理的案件。系统立案自动拦截，仅限离线本地处理。</p>
+    <div class="sub-panel" aria-label="案件密级红黄绿三色分级管控">
+      <div class="sub-panel__hd">
+        <span class="sub-panel__title">本所统一涉密红线：案件“红 / 黄 / 绿”三色分级管控标准</span>
+        <span class="sub-panel__note">律所统一风控基准（适用于任何中标平台）</span>
       </div>
-      <div class="sec-box sec-box--amber">
-        <div class="sec-box__hd"><span class="dot dot--amber"></span><strong>黄标 · 自动脱敏＋企业隔离租户</strong></div>
-        <p>一般商事与敏感诉讼案件。经脱敏引擎隐去敏感身份与账号字段后，在大厂企业版专属隔离租户内受控调用（注：阿里标准版须确认高阶 DLP/暗水印增配）。</p>
-      </div>
-      <div class="sec-box sec-box--green">
-        <div class="sec-box__hd"><span class="dot dot--green"></span><strong>绿标 · 全面开放 AI 提效</strong></div>
-        <p>公开裁判检索、现行法规核验、脱敏精品范本、公开招投标资料与非涉密知识学习，全所高效调用。</p>
+      <div class="sec-ladder">
+        <div class="sec-row sec-row--red">
+          <div class="sec-row__tag"><span class="dot dot--red"></span><strong>红标 · 严禁上云 AI</strong></div>
+          <p class="sec-row__desc">国家秘密、核心商业机密、客户合同明文禁止第三方或云端 AI 处理的案件。系统立案自动锁定拦截，仅限离线本地处理。</p>
+        </div>
+        <div class="sec-row sec-row--amber">
+          <div class="sec-row__tag"><span class="dot dot--amber"></span><strong>黄标 · 脱敏＋隔离租户</strong></div>
+          <p class="sec-row__desc">一般商事与敏感诉讼案件。经脱敏引擎隐去敏感身份与账号字段后，在大厂企业版专属隔离租户内受控调用（注：阿里标准版须确认高阶 DLP / 暗水印增配）。</p>
+        </div>
+        <div class="sec-row sec-row--green">
+          <div class="sec-row__tag"><span class="dot dot--green"></span><strong>绿标 · 全面开放提效</strong></div>
+          <p class="sec-row__desc">公开裁判检索、现行法规核验、脱敏精品范本、公开招投标资料与非涉密知识学习，全所高效调用。</p>
+        </div>
       </div>
     </div>
           <div class="qa-list">
@@ -791,18 +854,21 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">依托字节出处溯源/敏词拒答、阿里条款级切分＋律师复核硬卡控、腾讯审批回写链路落实技术护栏，但执业终审责任 100% 由律师与团队长承担。</p>
           </div>
           
-        <div class="v-strip" aria-label="准确性与责任边界三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>豆包工作支持带原文出处溯源问答 ＋ 飞书 aily 工作流自定义审核节点 ＋ 敏感词大模型拒答</strong>，可配置对外文书必须经执业律师审批放行。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>千问办公数字员工支持“律师复核节点硬卡控”＋ 知识中心条款级精准切分溯源</strong>，强制 AI 产物在审批流内经主办律师人工核验后方可流转。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>WorkBuddy 场景一/二实施包</strong>将立项与律师函起草嵌入报审链路，由 AI 生成初稿后回写旧 OA 走既有执业审批节点。</p>
+        <div class="v-block" aria-label="准确性与责任边界三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>豆包工作支持带原文出处溯源问答 ＋ 飞书 aily 工作流自定义审核节点 ＋ 敏感词大模型拒答</strong>，可配置对外文书必须经执业律师审批放行。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>千问办公数字员工支持“律师复核节点硬卡控”＋ 知识中心条款级精准切分溯源</strong>，强制 AI 产物在审批流内经主办律师人工核验后方可流转。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>WorkBuddy 场景一/二实施包</strong>将立项与律师函起草嵌入报审链路，由 AI 生成初稿后回写旧 OA 走既有执业审批节点。</p>
+            </div>
           </div>
         </div>
           
@@ -865,18 +931,21 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">直面三家方案核心路线分歧：字节主打整体换代（28 万含 13 模块），阿里支持“保留接口/整体切换”双路径（15 万），腾讯只能“留旧 OA＋5 万接口”导致新旧双重付费。</p>
           </div>
           
-        <div class="v-strip" aria-label="技术路径与OA迁移三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>模式二彻底换代</strong>：<strong>28 万实施包覆盖旧 OA 迁移＋13 个核心模块</strong>（含财务 11 项）；自带<strong>无限 OpenAPI、无限 SSO、200 万次/月集成流、本地数据代理</strong>；多维表格语音录入＋手机端体验领先。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>双路径灵活可选</strong>：<strong>15 万含 OA 应用首年及实施</strong>，支持“先接旧 OA 接口过渡”或“整体切换”；自带<strong>无限付费 API、100 万次/月连接流</strong>，且含 <strong>10 万一次性培训与运营陪跑</strong>＋<strong>DING 强触达</strong>助老律师上手。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>模式一外挂旧 OA</strong>：<strong>5 万原 OA 读写接口＋11.26 万（批注 18.82 万）实施</strong>，短期不改旧 OA 习惯；但手机端完整审批、经营看板及 34 项未上线流程仍受制于旧 OA 原厂二开，且旧费用零置换。</p>
+        <div class="v-block" aria-label="技术路径与OA迁移三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>模式二彻底换代</strong>：<strong>28 万实施包覆盖旧 OA 迁移＋13 个核心模块</strong>（含财务 11 项）；自带<strong>无限 OpenAPI、无限 SSO、200 万次/月集成流、本地数据代理</strong>；多维表格语音录入＋手机端体验领先。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>双路径灵活可选</strong>：<strong>15 万含 OA 应用首年及实施</strong>，支持“先接旧 OA 接口过渡”或“整体切换”；自带<strong>无限付费 API、100 万次/月连接流</strong>，且含 <strong>10 万一次性培训与运营陪跑</strong>＋<strong>DING 强触达</strong>助老律师上手。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>模式一外挂旧 OA</strong>：<strong>5 万原 OA 读写接口＋11.26 万（批注 18.82 万）实施</strong>，短期不改旧 OA 习惯；但手机端完整审批、经营看板及 34 项未上线流程仍受制于旧 OA 原厂二开，且旧费用零置换。</p>
+            </div>
           </div>
         </div>
           
@@ -939,34 +1008,43 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">逐项拆解三家真实书面报价、旧系统置换清单（40–50 万/年）、Token 计费差异与阶段一止损上限（16–28 万），算清每一分净新增支出。</p>
           </div>
           
-        <div class="v-strip" aria-label="成本与投入产出三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>次年刚性必续 72.72 万/年（A2 档 519 席）</strong>，置换旧账后净新增仅 <strong>22.72–32.72 万/年</strong>；自带 30TB 云盘＋1000 方会议（含 25 间 Rooms）直接置换云盘与腾讯会议；首年赠 200 万点 AI 包，次年飞鹰 10 万与 AI 包 9.9 万均为可选。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>首年含税打包 115.98 万，次年约 93.98 万/年</strong>（固定 3.98 万＋千问坐席按政策，须书面封顶），置换后净新增 <strong>43.98–53.98 万/年</strong>；自带 15TB 存储＋500 方会议；阶段一基准仅 <strong>16.21 万</strong>（若 10 万陪跑延至二阶段）。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>首年 168.69 万（不含会议）/ 190.04 万（含腾讯会议 21.35 万）</strong>，次年 <strong>152.43–173.78 万/年</strong>；旧 OA/等保/服务器约 36 万无法置换，全所年总账高达 <strong>182–210 万/年</strong>；且报价存在 11.26 万 vs 18.82 万实施费批注矛盾待澄清。</p>
+        <div class="v-block" aria-label="成本与投入产出三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>次年刚性必续 72.72 万/年（A2 档 519 席）</strong>，置换旧账后净新增仅 <strong>22.72–32.72 万/年</strong>；自带 30TB 云盘＋1000 方会议（含 25 间 Rooms）直接置换云盘与腾讯会议；首年赠 200 万点 AI 包，次年飞鹰 10 万与 AI 包 9.9 万均为可选。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>首年含税打包 115.98 万，次年约 93.98 万/年</strong>（固定 3.98 万＋千问坐席按政策，须书面封顶），置换后净新增 <strong>43.98–53.98 万/年</strong>；自带 15TB 存储＋500 方会议；阶段一基准仅 <strong>16.21 万</strong>（若 10 万陪跑延至二阶段）。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>首年 168.69 万（不含会议）/ 190.04 万（含腾讯会议 21.35 万）</strong>，次年 <strong>152.43–173.78 万/年</strong>；旧 OA/等保/服务器约 36 万无法置换，全所年总账高达 <strong>182–210 万/年</strong>；且报价存在 11.26 万 vs 18.82 万实施费批注矛盾待澄清。</p>
+            </div>
           </div>
         </div>
           
-    <div class="tbl-wrap" style="margin:12px 0 16px;">
-      <table>
-        <thead>
-          <tr><th>测算口径（统一 500 席 · 万元/年）</th><th>现有旧信息化支出</th><th>模式二 · 字节（A2 档 519 席）</th><th>模式二 · 阿里（500 席）</th><th>模式一 · 腾讯（500 席）</th></tr>
-        </thead>
-        <tbody>
-          <tr><td class="td-strong">阶段一试错基准（5 席测 3 个月）</td><td>—</td><td class="num">28.19（含 13 模块开发）</td><td class="num">16.21（不含 10 万陪跑）</td><td class="num">16.65（批注口径 24.20）</td></tr>
-          <tr><td class="td-strong">次年平台必续年费</td><td class="num">40–50</td><td class="td-price num">72.72（刚性必续）</td><td class="num">约 93.98（千问须封顶）</td><td class="num">152.43–173.78</td></tr>
-          <tr class="row-hl-green"><td class="td-strong">可分步退役置换旧支出</td><td>—</td><td class="num">−40 至 −50</td><td class="num">−40 至 −50</td><td class="num">0（旧 OA/等保/服务器留存）</td></tr>
-          <tr class="row-hl-gold"><td class="td-strong">次年实际净新增成本</td><td class="num">基准线 0</td><td class="td-price num">仅 22.72–32.72</td><td class="num">43.98–53.98</td><td class="num">146.18–173.78</td></tr>
-          <tr><td class="td-strong">次年全所信息化总支出</td><td class="num">40–50</td><td class="td-strong num">72.72（无旧账重支）</td><td class="num">约 93.98</td><td class="num">182.18–209.78（含留存旧账）</td></tr>
-        </tbody>
-      </table>
+    <div class="sub-panel">
+      <div class="sub-panel__hd">
+        <span class="sub-panel__title">三家厂商统一口径年度费用与旧系统置换总账</span>
+        <span class="sub-panel__note">单位：万元/年 · 按 500 席口径</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr><th>测算口径（统一 500 席 · 万元/年）</th><th>现有旧信息化支出</th><th>模式二 · 字节（A2 档 519 席）</th><th>模式二 · 阿里（500 席）</th><th>模式一 · 腾讯（500 席）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="td-strong">阶段一试错基准（5 席测 3 个月）</td><td>—</td><td class="num">28.19（含 13 模块开发）</td><td class="num">16.21（不含 10 万陪跑）</td><td class="num">16.65（批注口径 24.20）</td></tr>
+            <tr><td class="td-strong">次年平台必续年费</td><td class="num">40–50</td><td class="td-price num">72.72（刚性必续）</td><td class="num">约 93.98（千问须封顶）</td><td class="num">152.43–173.78</td></tr>
+            <tr class="row-hl-green"><td class="td-strong">可分步退役置换旧支出</td><td>—</td><td class="num">−40 至 −50</td><td class="num">−40 至 −50</td><td class="num">0（旧 OA/等保/服务器留存）</td></tr>
+            <tr class="row-hl-gold"><td class="td-strong">次年实际净新增成本</td><td class="num">基准线 0</td><td class="td-price num">仅 22.72–32.72</td><td class="num">43.98–53.98</td><td class="num">146.18–173.78</td></tr>
+            <tr><td class="td-strong">次年全所信息化总支出</td><td class="num">40–50</td><td class="td-strong num">72.72（无旧账重支）</td><td class="num">约 93.98</td><td class="num">182.18–209.78（含留存旧账）</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
           <div class="qa-list">
             <details class="qa-item" open data-sec="cat5">
@@ -1027,29 +1105,38 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">客观对比字节、阿里、腾讯三家方案适配度与谈判锁死点；提供“单家主试（≤28 万）”与“字节＋阿里双线并行（约 44 万）”两套预案；明确 6 大硬验收指标与二次表决机制。</p>
           </div>
           
-        <div class="v-strip" aria-label="厂商选择与试错机制三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>综合首选</strong>：底座代差最明显、安全项最全、次年刚性续费与三年总成本最低；须书面锁死 28 万模块范围（含招投标/利冲穿透）、不续飞鹰运维保障与测试期免买 AI 包。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>强劲备选</strong>：钉钉组织治理＋千问 15 场景交互 Demo 成熟、阶段一起步低（16.21 万）、具备信创端；须书面封顶次年千问续费、延后 10 万陪跑付款并核实高阶 DLP/暗水印费用。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>模式一对标</strong>：微信生态最亲和、V41 场景演示清晰，但因留存旧 OA 导致三年总成本高出字节逾 260 万元，且实施费与加量包报价存在内部矛盾待核实。</p>
+        <div class="v-block" aria-label="厂商选择与试错机制三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>综合首选</strong>：底座代差最明显、安全项最全、次年刚性续费与三年总成本最低；须书面锁死 28 万模块范围（含招投标/利冲穿透）、不续飞鹰运维保障与测试期免买 AI 包。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>强劲备选</strong>：钉钉组织治理＋千问 15 场景交互 Demo 成熟、阶段一起步低（16.21 万）、具备信创端；须书面封顶次年千问续费、延后 10 万陪跑付款并核实高阶 DLP/暗水印费用。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>模式一对标</strong>：微信生态最亲和、V41 场景演示清晰，但因留存旧 OA 导致三年总成本高出字节逾 260 万元，且实施费与加量包报价存在内部矛盾待核实。</p>
+            </div>
           </div>
         </div>
           
-    <div class="pilot-grid" aria-label="试错预案对比">
-      <div class="pilot-card pilot-card--rec">
-        <div class="pilot-card__hd"><strong>预案 A · 实操 PK 锁定 1 家主试（工作组推荐）</strong><span class="tag tag--crimson">封顶 ≤28 万</span></div>
-        <p>先按附件 6 七项统一实操考题全所直播评测，择优确定 1 家（字节优先）签阶段一附条件合同，保留第 2 家（阿里）作为商务压价与备选。优势：试错费最低、工作组与业务部精力聚焦、历史数据不重复迁移。</p>
+    <div class="sub-panel" aria-label="试错预案对比">
+      <div class="sub-panel__hd">
+        <span class="sub-panel__title">阶段一（三个月）试错机制两套预案对比</span>
+        <span class="sub-panel__note">提请会议审议二选一</span>
       </div>
-      <div class="pilot-card">
-        <div class="pilot-card__hd"><strong>预案 B · 字节＋阿里双线并行 3 个月</strong><span class="tag tag--brass">合计约 44 万</span></div>
-        <p>字节（约 28 万）与阿里（约 16 万）同场背靠背跑同一套脱敏案卷与审批流程，3 个月后盲测打分优胜劣汰。优势：彻底消除路线分歧；代价：多支出约 16–22 万试错费及双倍配合人力。</p>
+      <div class="pilot-grid" style="margin-bottom:0;">
+        <div class="pilot-card pilot-card--rec">
+          <div class="pilot-card__hd"><strong>预案 A · 实操 PK 锁定 1 家主试（工作组推荐）</strong><span class="tag tag--crimson">封顶 ≤28 万</span></div>
+          <p>先按附件 6 七项统一实操考题全所直播评测，择优确定 1 家（字节优先）签阶段一附条件合同，保留第 2 家（阿里）作为商务压价与备选。优势：试错费最低、工作组与业务部精力聚焦、历史数据不重复迁移。</p>
+        </div>
+        <div class="pilot-card">
+          <div class="pilot-card__hd"><strong>预案 B · 字节＋阿里双线并行 3 个月</strong><span class="tag tag--brass">合计约 44 万</span></div>
+          <p>字节（约 28 万）与阿里（约 16 万）同场背靠背跑同一套脱敏案卷与审批流程，3 个月后盲测打分优胜劣汰。优势：彻底消除路线分歧；代价：多支出约 16–22 万试错费及双倍配合人力。</p>
+        </div>
       </div>
     </div>
           <div class="qa-list">
@@ -1101,18 +1188,21 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">个人买 AI 买不来企业级合规、组织资产沉淀与流程贯通；结合字节火山引擎 GEO / 华小炬、阿里信创生态、腾讯企微客群，把技术采购升级为律所战略护城河。</p>
           </div>
           
-        <div class="v-strip" aria-label="业务战略与护城河三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>战略品牌外延最强</strong>：豆包工作伙伴支持品牌自定义联合打造<strong>“华小炬”</strong>，自带图文与 <strong>Seedance 视频生成</strong>，并具备<strong>字节火山引擎 AI 搜索洞察与 GEO 投放获客</strong>合作空间。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>政企信创与门户定制强</strong>：支持专属主题色/Logo/开机图、关闭官方冗余推送、<strong>50 个千问可发布网页</strong>及 105% Linux 信创端，助力开拓国资与政企大客户。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>微信客户触达直接</strong>：依托企业微信客户服务群维持既有客户沟通，但在组织级全域知识沉淀与 AI 搜索 GEO 获客方面外延能力偏弱。</p>
+        <div class="v-block" aria-label="业务战略与护城河三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>战略品牌外延最强</strong>：豆包工作伙伴支持品牌自定义联合打造<strong>“华小炬”</strong>，自带图文与 <strong>Seedance 视频生成</strong>，并具备<strong>字节火山引擎 AI 搜索洞察与 GEO 投放获客</strong>合作空间。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>政企信创与门户定制强</strong>：支持专属主题色/Logo/开机图、关闭官方冗余推送、<strong>50 个千问可发布网页</strong>及 105% Linux 信创端，助力开拓国资与政企大客户。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>微信客户触达直接</strong>：依托企业微信客户服务群维持既有客户沟通，但在组织级全域知识沉淀与 AI 搜索 GEO 获客方面外延能力偏弱。</p>
+            </div>
           </div>
         </div>
           
@@ -1175,18 +1265,21 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">借一体化底座同步为团队化、财务核算与分所集团管控铺轨；推行“行政担 80% 杂务＋专业知识官（PKO）只做 20% 专业终审并给激励”轻量化治理。</p>
           </div>
           
-        <div class="v-strip" aria-label="组织治理与制度配套三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>财务 11 项细目＋总分所集团架构全覆盖</strong>：28 万实施包内置财务中心 11 项（分配/提成/预算/发票池等）、支持关联 100 组织适配北京/长治/吕梁/海口分所、<strong>500 个智能服务台</strong>分担行政重复答疑。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>多级分所与高级人事能力突出</strong>：支持超级部门分所独立对外名称、高级花名册/招聘防重/安全离职与 AI 表格千人千面看板；但<strong>一期财务分配与团队化覆盖深度须在招标阶段书面澄清</strong>。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>治理联动较弱</strong>：原 OA 财务分配与多维度经营看板能力受限，附件 7 明确要求其核实招投标与财务分配的实际覆盖边界。</p>
+        <div class="v-block" aria-label="组织治理与制度配套三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>财务 11 项细目＋总分所集团架构全覆盖</strong>：28 万实施包内置财务中心 11 项（分配/提成/预算/发票池等）、支持关联 100 组织适配北京/长治/吕梁/海口分所、<strong>500 个智能服务台</strong>分担行政重复答疑。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>多级分所与高级人事能力突出</strong>：支持超级部门分所独立对外名称、高级花名册/招聘防重/安全离职与 AI 表格千人千面看板；但<strong>一期财务分配与团队化覆盖深度须在招标阶段书面澄清</strong>。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>治理联动较弱</strong>：原 OA 财务分配与多维度经营看板能力受限，附件 7 明确要求其核实招投标与财务分配的实际覆盖边界。</p>
+            </div>
           </div>
         </div>
           
@@ -1239,18 +1332,21 @@ footer.foot { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--l
             <p class="chapter__sum">对照三家真实演示与产品能力，明确诉讼、非诉、招投标、知识溯源与微信迁徙五大高频场景的具体落地做法。</p>
           </div>
           
-        <div class="v-strip" aria-label="具体业务使用场景三家厂商方案对应落地">
-          <div class="v-box v-box--bd" data-v="bd">
-            <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
-            <p><strong>豆包工作＋飞书妙记＋云文档 200 人共创＋5000 人/5 万人群＋短信/电话加急</strong>，12 分 52 秒演示视频已完整展示三大办案场景与一体化管理平台；招投标与利冲穿透是否含在 28 万内须书面锁死。</p>
-          </div>
-          <div class="v-box v-box--ali" data-v="ali">
-            <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
-            <p><strong>钉钉千问 261121 方案＋五大业务场景交互 Demo（15 项互通）</strong>已直出立案利冲阻断、招投标标书校验、500 人并发云文档与 DING 强触达，可直接替代内部微信群。</p>
-          </div>
-          <div class="v-box v-box--tx" data-v="tx">
-            <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
-            <p><strong>WorkBuddy V41 方案</strong>已做出“场景一（立案审批融合旧 OA）”与“场景二 v2（律师函起草报审）”仿真；但招投标支持边界模糊，且内部群依赖企微难以彻底脱离微信碎片习惯。</p>
+        <div class="v-block" aria-label="具体业务使用场景三家厂商方案对应落地">
+          <div class="v-block__cap">三家厂商方案对应能力与边界对照</div>
+          <div class="v-strip">
+            <div class="v-box v-box--bd" data-v="bd">
+              <div class="v-box__hd"><span class="v-badge v-badge--bd">字节跳动 · 飞书＋豆包</span></div>
+              <p><strong>豆包工作＋飞书妙记＋云文档 200 人共创＋5000 人/5 万人群＋短信/电话加急</strong>，12 分 52 秒演示视频已完整展示三大办案场景与一体化管理平台；招投标与利冲穿透是否含在 28 万内须书面锁死。</p>
+            </div>
+            <div class="v-box v-box--ali" data-v="ali">
+              <div class="v-box__hd"><span class="v-badge v-badge--ali">阿里巴巴 · 钉钉＋千问</span></div>
+              <p><strong>钉钉千问 261121 方案＋五大业务场景交互 Demo（15 项互通）</strong>已直出立案利冲阻断、招投标标书校验、500 人并发云文档与 DING 强触达，可直接替代内部微信群。</p>
+            </div>
+            <div class="v-box v-box--tx" data-v="tx">
+              <div class="v-box__hd"><span class="v-badge v-badge--tx">腾讯 · WorkBuddy＋旧OA</span></div>
+              <p><strong>WorkBuddy V41 方案</strong>已做出“场景一（立案审批融合旧 OA）”与“场景二 v2（律师函起草报审）”仿真；但招投标支持边界模糊，且内部群依赖企微难以彻底脱离微信碎片习惯。</p>
+            </div>
           </div>
         </div>
           
