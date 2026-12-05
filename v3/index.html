@@ -2094,7 +2094,7 @@ function recalc() {
   const ai = document.getElementById('chkAiPack').checked ? 9.9 : 0;
 
   const bdBase = { a2: 72.72, a1: 71.91, full: 77.85 }[calcState.bdTier];
-  const bdY1 = Number((bdBase + 20.0).toFixed(2));
+  const bdY1 = Number((bdBase + 28.0 + 9.9 + 10.0).toFixed(2));
   const bdY2 = Number((bdBase + fy + ai).toFixed(2));
   const bdNet = Math.max(0, Number((bdY2 - rep).toFixed(2)));
   const bdY3 = Number((bdY1 + bdNet * 2).toFixed(2));
@@ -2132,12 +2132,12 @@ function recalc() {
     summary = `不含旧系统置换的第二年裸续费口径：字节 <strong>${bdY2} 万/年</strong>，阿里约 <strong>${aliY2} 万/年</strong>，腾讯 <strong>${txY2}–173.78 万/年</strong>。`;
   } else if (calcState.metric === 'y1') {
     rows = [
-      { name: '字节（首年含飞鹰＋送AI）', val: bdY1, color: '#9E1428', note: '首年免200万点AI包' },
+      { name: '字节（首年含实施＋AI包＋飞鹰）', val: bdY1, color: '#9E1428', note: '含28万实施＋9.9万AI包＋10万飞鹰' },
       { name: '阿里（首年含OA与陪跑）', val: aliY1, color: '#9A6414', note: '含税打包115.98万' },
       { name: '腾讯（首年不含腾讯会议）', val: txY1, color: '#475569', note: '含会议高达190.04万' }
     ];
     maxVal = 195; unit = ' 万';
-    summary = `首年正式采购预算：字节 <strong>${bdY1} 万</strong>（含首年飞鹰驻场 20 万），阿里 <strong>${aliY1} 万</strong>，腾讯 <strong>${txY1}–190.04 万</strong>。三家均支持先付 16–28 万跑 3 个月试点。`;
+    summary = `首年正式采购预算：字节 <strong>${bdY1} 万</strong>（含 28 万一次性实施＋9.9 万/200 万点 AI 包＋10 万飞鹰初阶），阿里 <strong>${aliY1} 万</strong>，腾讯 <strong>${txY1}–190.04 万</strong>。三家均支持先付 16–28 万跑 3 个月试点。`;
   } else {
     rows = [
       { name: '字节（三年净支出 TCO）', val: bdY3, color: '#9E1428', note: '已扣减第2/3年旧系统置换' },
