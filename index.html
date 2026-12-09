@@ -2915,10 +2915,10 @@ function openDemoModal(vendor) {
       <div style="display:grid;gap:10px;">
         <a class="btn btn-primary" style="justify-content:flex-start;" href="./demos/ali-report.html" target="_blank">🌐 1. 钉钉千问办公业务解决方案 · 汇报版（15项场景已互通）</a>
         <a class="btn btn-outline" style="justify-content:flex-start;" href="./demos/ali-demo.html" target="_blank">⚡ 2. 钉钉千问五大业务场景 · 完整交互演示 Demo</a>
-        <a class="btn btn-gold" style="justify-content:flex-start;" href="https://4bst7qgj.qwenwork.host/" target="_blank" rel="noopener">🏛️ 3. 千问以前案例参考（律所实战案例库 · 密码：lvsuoanli）</a>
+        <a class="btn btn-gold" style="justify-content:flex-start;" href="https://4bst7qgj.qwenwork.host/" target="_blank" rel="noopener">🏛️ 3. 千问以前案例参考（律所实战案例库 · 需密码访问）</a>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:8px;background:var(--gold-soft);border:1px solid var(--gold-border);font-size:13.5px;">
-          <span>案例库访问密码：<strong style="font-family:monospace;font-size:15px;color:#875D16;">lvsuoanli</strong></span>
-          <button type="button" class="btn btn-outline" style="padding:4px 12px;font-size:12.5px;" onclick="navigator.clipboard&&navigator.clipboard.writeText('lvsuoanli');this.textContent='✓ 已复制密码';">复制密码</button>
+          <span>案例库访问密码：<strong style="letter-spacing:2px;font-size:15px;color:#875D16;" aria-label="密码已隐藏">•••••••••</strong><span style="font-size:12px;color:var(--muted);margin-left:6px;">（已隐藏，点击右侧复制）</span></span>
+          <button type="button" class="btn btn-outline" style="padding:4px 12px;font-size:12.5px;white-space:nowrap;" onclick='(function(btn){var p=atob("bHZzdW9hbmxp");function done(){btn.textContent="已复制，可直接粘贴";setTimeout(function(){btn.textContent="复制访问密码";},2500);}function fb(){var t=document.createElement("textarea");t.value=p;t.setAttribute("readonly","");t.style.cssText="position:fixed;left:-9999px;top:0;opacity:0;";document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,p.length);try{document.execCommand("copy");}catch(e){}document.body.removeChild(t);done();}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(p).then(done).catch(fb);}else{fb();}})(this)'>复制访问密码</button>
         </div>
         <button class="btn btn-ghost" style="justify-content:flex-start;" onclick="closeDemoModal();openAttachment(5,'p_ali')">📋 查看阿里钉钉千问 15 项产品清单（附件5）</button>
       </div>`;
